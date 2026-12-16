@@ -2,7 +2,7 @@
  * site-page.js — fills a static birthright.net page with the text of the wiki
  * page Showcase:<Name>, which any logged-in wiki user can edit.
  *
- * Usage: <script src="/site-page.js?v=1" data-showcase="Tuornen" defer></script>
+ * Usage: <script src="/site-page.js?v=4" data-showcase="Tuornen" defer></script>
  * The page marks its empty containers with data-sp-slot="…" and the sections
  * that depend on them with data-sp-section.
  *
@@ -25,8 +25,8 @@
   var WIKI = '/wiki/index.php';
   var API = '/api.php';
   var LABELS = {
-    edit: 'Bewerk deze pagina',
-    history: 'Geschiedenis',
+    edit: 'Edit this page',
+    history: 'History',
     error: 'The text of this page could not be loaded. You can read it on the wiki: ',
   };
   var FACT_LABELS = [
