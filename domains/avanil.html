@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AVANIL — The Prince's Domain | Birthright.net</title>
-  <meta name="description" content="Domain dossier for Avanil, the most powerful domain in Anuire and strongest claimant to the Iron Throne. Ruled by Prince Darien Avan.">
-  <meta property="og:title" content="Avanil — The Prince's Domain">
-  <meta property="og:description" content="The most powerful domain in Anuire. Prince Darien Avan commands the largest standing army on the continent and pursues the Iron Throne through diplomacy and force.">
+  <title>AVANIL — The throne is empty. The Prince is waiting | Birthright.net</title>
+  <meta name="description" content="The principality of the Avan, richest claimant to the Iron Throne, with its law reaching into half its neighbours.">
+  <meta property="og:title" content="Avanil — The throne is empty. The Prince is waiting">
+  <meta property="og:description" content="The principality of the Avan, richest claimant to the Iron Throne, with its law reaching into half its neighbours.">
   <meta property="og:image" content="../brand_assets/anuire%20800x600.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-
-  <!-- Skip link -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[var(--accent)] focus:text-white font-impact tracking-widest uppercase text-sm">Skip to content</a>
+  <meta name="showcase-title" content="Avanil">
+  <meta name="showcase-type" content="domain">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,6 +69,10 @@
       --overlay-heavy: rgba(6, 6, 6, 0.92);
       --overlay-medium: rgba(6, 6, 6, 0.7);
       --hero-text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+      /* Forest accent (domain look of the Tuornen pilot) */
+      --forest: #2d6b3f;
+      --forest-dim: rgba(45, 107, 63, 0.15);
+      --forest-glow: rgba(45, 107, 63, 0.25);
     }
 
     [data-theme="light"] {
@@ -99,6 +102,9 @@
       --hero-text-shadow: 0 2px 15px rgba(245,245,243,0.5);
       --accent: #8b1a1a;
       --accent-dim: rgba(139, 26, 26, 0.12);
+      --forest: #1e5430;
+      --forest-dim: rgba(30, 84, 48, 0.12);
+      --forest-glow: rgba(30, 84, 48, 0.18);
     }
 
     /* ═══════════════════════════════════════════
@@ -141,7 +147,7 @@
        ═══════════════════════════════════════════ */
     .typo-mega {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3rem, 10vw, 8rem);
+      font-size: clamp(4rem, 12vw, 10rem);
       line-height: 0.85;
       letter-spacing: -0.03em;
       text-transform: uppercase;
@@ -186,6 +192,12 @@
       color: var(--gold);
     }
 
+    .word-forest {
+      display: inline-block;
+      color: var(--forest);
+      text-shadow: 0 0 40px var(--forest-dim);
+    }
+
     /* ═══════════════════════════════════════════
        ANIMATIONS
        ═══════════════════════════════════════════ */
@@ -209,6 +221,12 @@
     @keyframes pulse-glow {
       0%, 100% { opacity: 0.4; }
       50% { opacity: 0.8; }
+    }
+    @keyframes leafDrift {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
     }
 
     .anim-fade-up { opacity: 0; animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -305,13 +323,13 @@
        ═══════════════════════════════════════════ */
     .hero-scanline {
       position: absolute; top: 0; left: 0; width: 200px; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      background: linear-gradient(90deg, transparent, var(--forest), transparent);
       opacity: 0.3;
       animation: horizontalScan 8s linear infinite;
     }
 
     /* ═══════════════════════════════════════════
-       CARDS
+       CARDS & BLOCKS
        ═══════════════════════════════════════════ */
     .domain-card {
       background: var(--bg-card);
@@ -328,21 +346,14 @@
     .domain-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--accent), transparent);
       opacity: 0;
       transition: opacity 0.4s;
     }
-    .domain-card:hover::before {
-      opacity: 1;
-    }
+    .domain-card:hover::before { opacity: 1; }
 
-    /* ═══════════════════════════════════════════
-       CULTURE BLOCK (NPC cards, politics)
-       ═══════════════════════════════════════════ */
     .culture-block {
       padding: 2.5rem;
       background: var(--bg-card);
@@ -363,21 +374,73 @@
       background: linear-gradient(to bottom, var(--accent), var(--gold));
     }
 
-    /* ═══════════════════════════════════════════
-       STAT BAR
-       ═══════════════════════════════════════════ */
+    .npc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s, background var(--transition-theme);
+    }
+    .npc-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--forest);
+      box-shadow: 0 0 40px var(--forest-dim), var(--card-hover-shadow);
+    }
+    .npc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--forest), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .npc-card:hover::before { opacity: 1; }
+
     .stat-block {
       background: var(--bg-card);
       border: 1px solid var(--border);
       transition: background var(--transition-theme), border-color var(--transition-theme);
     }
-    .stat-block::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+
+    .province-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
     }
+    .province-row:last-child { border-bottom: none; }
+
+    .province-bar {
+      height: 4px;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+    .province-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Related domain links */
+    .related-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+    }
+    .related-link:hover {
+      transform: translateX(6px);
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-dim);
+    }
+    .related-link:active { transform: translateX(2px); }
 
     /* ═══════════════════════════════════════════
        DIVIDERS
@@ -397,15 +460,6 @@
       height: 1px; width: 100%;
       background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
     }
-
-    /* ═══════════════════════════════════════════
-       FACT ITEM
-       ═══════════════════════════════════════════ */
-    .fact-item {
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .fact-item:last-child { border-bottom: none; }
 
     /* ═══════════════════════════════════════════
        CTA BUTTONS
@@ -453,22 +507,13 @@
     .btn-ghost:active { transform: scale(0.97); }
 
     /* ═══════════════════════════════════════════
-       HOLDING BAR
+       FACT ITEM
        ═══════════════════════════════════════════ */
-    .holding-bar {
-      height: 6px;
-      background: var(--bg-surface);
-      position: relative;
-      overflow: hidden;
+    .fact-item {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
     }
-    .holding-bar-fill {
-      height: 100%;
-      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-      width: 0;
-    }
-    .holding-bar-fill.visible {
-      width: var(--fill);
-    }
+    .fact-item:last-child { border-bottom: none; }
 
     /* ═══════════════════════════════════════════
        SECTION TRANSITIONS
@@ -484,7 +529,6 @@
       .typo-mega { font-size: clamp(2.8rem, 12vw, 4.5rem); }
       .typo-section-head { font-size: clamp(2.5rem, 10vw, 4rem); }
       .section-pad { padding-top: 4rem; padding-bottom: 4rem; }
-      .culture-block { padding: 1.5rem; }
     }
 
     @media (max-width: 480px) {
@@ -569,7 +613,10 @@
 #wiki-article ul, #wiki-article ol { color: var(--text-secondary); }
 #wiki-article hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 /* === BIRTHRIGHT APEX PATCH END === */
+    /* Edit / History / Log-in links: site-page.js shows the right ones after the login check */
+    [data-sp-edit][hidden], [data-sp-history][hidden], [data-sp-login][hidden] { display: none !important; }
 </style>
+
 </head>
 
 <body>
@@ -600,7 +647,7 @@
       <div class="hidden lg:flex items-center gap-5">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode"></button>
         <a href="https://discord.gg/birthright" class="btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
           Join Discord
         </a>
       </div>
@@ -609,7 +656,7 @@
       <div class="flex lg:hidden items-center gap-3">
         <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle theme"></button>
         <button id="menuBtn" class="relative z-50 w-10 h-10 flex items-center justify-center" style="color: var(--text-primary);" aria-label="Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
         </button>
       </div>
     </div>
@@ -627,134 +674,161 @@
       <a href="../index.html#community" class="mobile-link py-4 font-impact text-lg tracking-[0.15em] uppercase border-b" style="color: var(--text-secondary); border-color: var(--border);">Community</a>
 
       <a href="https://discord.gg/birthright" class="mt-8 btn-primary justify-center" style="font-size: 0.9rem;">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
         Join Discord
       </a>
     </div>
   </nav>
 
   <!-- ══════════════════════════════════════════════════════
-       HERO — DOMAIN TITLE CARD (shorter 60vh)
+       HERO — AVANIL TITLE CARD
        ══════════════════════════════════════════════════════ -->
-  <section id="main-content" class="relative flex flex-col items-center justify-end grain overflow-hidden" style="background: var(--bg-primary); min-height: 60vh;">
+  <section class="relative flex flex-col items-center justify-end grain overflow-hidden" style="min-height: 60vh; background: var(--bg-primary);">
     <!-- BG Image -->
     <div class="absolute inset-0">
-      <img src="../brand_assets/anuire%20800x600.png" data-fallback="../brand_assets/anuire%20800x600.png" alt="The opulent courts of Avanil" class="w-full h-full object-cover" style="opacity: 0.5; mix-blend-mode: luminosity;">
-      <!-- Color treatment layer -->
-      <div class="absolute inset-0" style="background: var(--accent); mix-blend-mode: multiply; opacity: 0.2;"></div>
+      <img src="../brand_assets/anuire%20800x600.png" alt="The opulent courts of Avanil" class="w-full h-full object-cover" style="opacity: 0.5; mix-blend-mode: luminosity;">
+      <!-- Forest color treatment -->
+      <div class="absolute inset-0" style="background: var(--forest); mix-blend-mode: multiply; opacity: 0.2;"></div>
+      <div class="absolute inset-0" style="background: var(--accent); mix-blend-mode: multiply; opacity: 0.08;"></div>
     </div>
     <!-- Gradient overlays -->
     <div class="absolute inset-0" style="background: linear-gradient(to top, var(--bg-primary) 0%, transparent 50%);"></div>
-    <div class="absolute inset-0" style="background: linear-gradient(to bottom, var(--bg-primary) 0%, transparent 40%);"></div>
-    <div class="absolute inset-0" style="background: radial-gradient(ellipse at center 40%, transparent 20%, var(--bg-primary) 75%);"></div>
+    <div class="absolute inset-0" style="background: linear-gradient(to bottom, var(--bg-primary) 0%, transparent 35%);"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at center 40%, transparent 30%, var(--bg-primary) 80%);"></div>
 
     <!-- Scanline -->
-    <div class="absolute inset-0 z-[2] pointer-events-none" style="background: radial-gradient(ellipse at 50% 50%, rgba(180,150,50,0.2), transparent 50%), linear-gradient(135deg, rgba(80,40,120,0.1), transparent);"></div>
+    <div class="absolute inset-0 z-[2] pointer-events-none" style="background: radial-gradient(ellipse at 30% 70%, var(--hero-glow, rgba(20,80,40,0.25)), transparent 60%), radial-gradient(circle at 70% 30%, rgba(120,140,180,0.1), transparent 40%);"></div>
     <div class="hero-scanline"></div>
 
     <!-- Content -->
-    <div class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12 pb-16 lg:pb-24 w-full">
+    <div class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12 pt-28 lg:pt-32 pb-16 lg:pb-24 w-full">
       <!-- Breadcrumb -->
-      <nav class="anim-fade-up anim-d1 mb-6" aria-label="Breadcrumb">
-        <ol class="flex items-center gap-2 typo-label" style="color: var(--text-muted);">
-          <li><a href="../regions/anuire.html" class="transition-colors hover:text-[var(--gold)]" style="color: var(--accent);">Anuire</a></li>
-          <li aria-hidden="true" style="color: var(--text-muted);">/</li>
-          <li style="color: var(--gold);">Avanil</li>
-        </ol>
-      </nav>
-
-      <!-- Label -->
-      <div class="anim-fade-up anim-d2 mb-4">
-        <span class="typo-label inline-flex items-center gap-3" style="color: var(--accent);">
-          <span aria-hidden="true" style="color: var(--accent);">&#9632;&#9632;</span>
-          Domain Dossier
-        </span>
+      <div class="anim-fade-up anim-d1 mb-6">
+        <nav class="flex items-center gap-2 typo-label" style="color: var(--text-muted); font-size: 0.7rem;" aria-label="Breadcrumb">
+          <a href="../regions/anuire.html" class="transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted);">Anuire</a>
+          <span style="color: var(--accent);">&#9656;</span>
+          <span style="color: var(--accent);">Avanil</span>
+        </nav>
       </div>
 
       <!-- Main title -->
-      <h1 class="typo-mega anim-fade-up anim-d3" style="text-shadow: var(--hero-text-shadow);">
+      <h1 class="typo-mega anim-fade-up anim-d2" style="text-shadow: var(--hero-text-shadow);">
         <span class="word-accent" style="transform: rotate(-2deg) scale(1.02);">Avanil</span>
       </h1>
 
-      <!-- Subtitle -->
-      <p class="anim-fade-up anim-d4 font-body text-lg lg:text-xl max-w-2xl mt-6" style="color: var(--text-secondary); line-height: 1.7;">
-        The Prince's Domain &mdash; Strongest Claimant to the Iron Throne
+      <!-- Subtitle (text from wiki page Showcase:Avanil via /site-page.js) -->
+      <p class="anim-fade-up anim-d3 font-body text-lg lg:text-xl max-w-2xl mt-6" style="color: var(--text-secondary); line-height: 1.7;">
+        <span class="font-display font-semibold" style="color: var(--forest);" data-sp-slot="tagline"></span> <span data-sp-slot="subtitle"></span>
       </p>
+      <!-- Shown when the wiki text cannot be loaded (no JS, or API error) -->
+      <p class="font-body text-base max-w-2xl mt-6 p-4" style="color: var(--text-secondary); border: 1px solid var(--border); background: var(--bg-card);" data-sp-status hidden></p>
+      <noscript>
+        <style>[data-sp-section]{display:none !important}</style>
+        <p class="font-body text-base max-w-2xl mt-6 p-4" style="color: var(--text-secondary); border: 1px solid var(--border);">
+          This page loads its text from the wiki. Read it on the wiki: <a href="/wiki/index.php/Showcase:Avanil" style="color: var(--gold); text-decoration: underline;">Showcase:Avanil</a>
+        </p>
+      </noscript>
+
+      <!-- CTA -->
+      <div class="anim-fade-up anim-d4 mt-8 flex flex-wrap items-center gap-4">
+        <a href="../wiki.html?title=Avanil" class="btn-primary">
+          Read on Wiki
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="/wiki/index.php?title=Showcase:Avanil&amp;action=edit" class="btn-ghost" data-sp-edit hidden>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Z"/></svg>
+          Edit this page
+        </a>
+        <a href="/wiki/index.php?title=Showcase:Avanil&amp;action=history" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-history hidden>History</a>
+        <a href="/wiki/index.php?title=Special:UserLogin&amp;returnto=brstatic:domains/avanil.html" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-login hidden>Log in to edit</a>
+        <a href="../regions/anuire.html" class="btn-ghost">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+          Back to Anuire
+        </a>
+      </div>
     </div>
 
     <!-- Scroll indicator -->
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 anim-fade-up anim-d5">
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 anim-fade-up anim-d5">
       <span class="typo-label" style="color: var(--text-muted); font-size: 0.7rem;">Scroll</span>
-      <div class="w-px h-8" style="background: linear-gradient(to bottom, var(--accent), transparent);"></div>
+      <div class="w-px h-8" style="background: linear-gradient(to bottom, var(--forest), transparent);"></div>
     </div>
   </section>
 
+  <div data-sp-hide-empty="facts provinces">
   <!-- Blood drip divider -->
-  <div class="py-8" style="background: var(--bg-primary);">
+  <div class="py-10" style="background: var(--bg-primary);">
     <div class="divider-blood"></div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       DOMAIN STATS — CHARACTER SHEET HEADER
+       STATS — DOMAIN PROFILE
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-secondary); padding: 4rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
-      <div class="stat-block relative p-8 lg:p-10 reveal" style="border-color: var(--gold); border-width: 1px;">
-        <!-- Gold top accent is handled by ::before -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
 
-          <!-- Ruler -->
-          <div>
-            <span class="typo-label block mb-3" style="color: var(--gold);">Ruler</span>
-            <p class="font-display text-base font-semibold mb-1" style="color: var(--text-primary);">Prince Darien Avan</p>
-            <p class="font-body text-sm" style="color: var(--text-secondary);">Male Anuirean, Fighter/Noble</p>
-            <p class="font-body text-sm mt-1" style="color: var(--text-muted);">Bloodline: Anduiras, Major, 38</p>
-          </div>
+        <!-- Left: Ruler & Key Info (hidden when the wiki has no ruler facts) -->
+        <div class="lg:col-span-5 reveal-left" data-sp-hide-empty="facts">
+          <span class="typo-label block mb-6" style="color: var(--accent);">
+            <span style="color: var(--accent);">&#9632;</span>&ensp;Domain Profile
+          </span>
+          <h2 class="typo-section-head mb-10" style="color: var(--text-primary);">
+            Ruler &amp; <span class="word-forest">Realm</span>
+          </h2>
 
-          <!-- Alignment & Capital -->
-          <div>
-            <span class="typo-label block mb-3" style="color: var(--gold);">Alignment</span>
-            <p class="font-display text-base font-semibold mb-4" style="color: var(--text-primary);">Lawful Neutral</p>
-            <span class="typo-label block mb-3" style="color: var(--gold);">Capital</span>
-            <p class="font-display text-base font-semibold" style="color: var(--text-primary);">Daulton</p>
-          </div>
+          <div class="stat-block p-8">
+            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8" style="color: var(--gold);">
+              Ruler
+            </h3>
 
-          <!-- Provinces -->
-          <div>
-            <span class="typo-label block mb-3" style="color: var(--gold);">Provinces</span>
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-display text-sm font-semibold" style="color: var(--text-primary);">Avanil</span>
-                <span class="font-impact text-sm tracking-wider" style="color: var(--accent);">7/7</span>
+            <div data-sp-slot="facts"></div>
+
+            <div class="mt-6 flex gap-6">
+              <div>
+                <span class="typo-label block mb-2" style="color: var(--text-muted);">Allies</span>
+                <span class="font-display text-sm font-semibold" style="color: var(--forest);" data-sp-slot="allies"></span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="font-display text-sm font-semibold" style="color: var(--text-primary);">Brosengae</span>
-                <span class="font-impact text-sm tracking-wider" style="color: var(--accent);">4/5</span>
+              <div>
+                <span class="typo-label block mb-2" style="color: var(--text-muted);">Enemies</span>
+                <span class="font-display text-sm font-semibold" style="color: var(--accent);" data-sp-slot="enemies"></span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="font-display text-sm font-semibold" style="color: var(--text-primary);">Taeghas</span>
-                <span class="font-impact text-sm tracking-wider" style="color: var(--accent);">3/5</span>
+            </div>
+
+            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--forest), var(--gold));"></div>
+          </div>
+        </div>
+
+        <!-- Right: Provinces -->
+        <div class="lg:col-span-7 reveal-right" data-sp-hide-empty="provinces">
+          <div class="stat-block p-8">
+            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8" style="color: var(--gold);">
+              Provinces
+            </h3>
+
+            <div data-sp-slot="provinces"></div>
+
+            <!-- Summary stats -->
+            <div class="mt-8 pt-6 grid grid-cols-3 gap-6" style="border-top: 1px solid var(--border);">
+              <div class="text-center">
+                <span class="font-impact text-3xl tracking-tight" style="color: var(--forest);" data-sp-slot="total-provinces"></span>
+                <span class="typo-label block mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Provinces</span>
+              </div>
+              <div class="text-center">
+                <span class="font-impact text-3xl tracking-tight" style="color: var(--gold);" data-sp-slot="total-source"></span>
+                <span class="typo-label block mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Total Source</span>
+              </div>
+              <div class="text-center">
+                <span class="font-impact text-3xl tracking-tight" style="color: var(--accent);" data-sp-slot="total-level"></span>
+                <span class="typo-label block mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Total Level</span>
               </div>
             </div>
           </div>
-
-          <!-- Allies & Enemies -->
-          <div>
-            <span class="typo-label block mb-3" style="color: var(--gold);">Allies</span>
-            <p class="font-body text-sm mb-4" style="color: var(--text-secondary);">Various minor lords, vassal states</p>
-            <span class="typo-label block mb-3" style="color: var(--accent);">Enemies</span>
-            <p class="font-body text-sm" style="color: var(--text-secondary);">
-              <span style="color: var(--accent);">Boeruine</span>, <span style="color: var(--accent);">Ghoere</span>
-            </p>
-          </div>
-
         </div>
-
-        <!-- Accent bar -->
-        <div class="mt-8 h-1 w-24" style="background: linear-gradient(90deg, var(--accent), var(--gold));"></div>
       </div>
     </div>
   </section>
+  </div>
 
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
@@ -762,212 +836,119 @@
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       OVERVIEW — ASYMMETRIC TWO-COLUMN
+       OVERVIEW
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain section-pad" style="background: var(--bg-secondary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
-        <!-- Left: Lore text (8 cols) -->
+
+        <!-- Left: Lore text -->
         <div class="lg:col-span-8 reveal-left">
           <span class="typo-label block mb-6" style="color: var(--accent);">
-            <span aria-hidden="true" style="color: var(--accent);">&#9632;</span>&ensp;Overview
+            <span style="color: var(--accent);">&#9632;</span>&ensp;Overview
           </span>
           <h2 class="typo-section-head mb-8" style="color: var(--text-primary);">
-            The <span class="word-accent">Prince's</span><br>Domain
+            Lore &amp; <span class="word-accent">History</span>
           </h2>
-          <div class="space-y-6 font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;">
-            <p>
-              Avanil is the most powerful domain in Anuire and the strongest claimant to the empty Iron Throne. Ruled by the ambitious and calculating Prince Darien Avan, the realm commands the largest standing army on the continent and controls some of the most fertile and populous provinces in all of Cerilia.
-            </p>
-            <p>
-              Prince Avan has spent decades building alliances, amassing military strength, and positioning himself as the rightful heir to the Anuirean Empire. His claim rests on his bloodline &mdash; he is the most direct descendant of the Emperor's line that can still be traced &mdash; and on his considerable political and military power. Unlike the Archduke of Boeruine, who favors naked force, Avan prefers to achieve his goals through diplomacy, marriage alliances, and economic pressure, resorting to military action only when all other avenues have been exhausted.
-            </p>
-            <p>
-              The domain itself is wealthy and well-organized. Avanil's provinces are among the most developed in Anuire, with strong law holdings, thriving guilds, and well-maintained temples. The Prince's court is a center of culture and intrigue, where nobles from across Anuire come to seek favor, forge alliances, or plot against their rivals.
-            </p>
-          </div>
+          <div class="space-y-6 font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;" data-sp-slot="intro"></div>
         </div>
 
-        <!-- Right: Quick reference (4 cols) -->
+        <!-- Right: Atmospheric sidebar -->
         <div class="lg:col-span-4 reveal-right">
-          <div class="p-8" style="background: var(--bg-card); border: 1px solid var(--border);">
-            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8" style="color: var(--gold);">
+          <div class="p-8 relative overflow-hidden" style="background: var(--bg-card); border: 1px solid var(--border);">
+            <!-- Decorative forest glow -->
+            <div class="absolute top-0 right-0 w-32 h-32 rounded-full" style="background: radial-gradient(circle, var(--forest-glow), transparent); filter: blur(40px);"></div>
+
+            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8 relative" style="color: var(--gold);">
               At a Glance
             </h3>
 
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Government</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Feudal Monarchy (centralized)</span>
-            </div>
+            <div class="space-y-5 relative" data-sp-slot="glance"></div>
 
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Religion</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Haelyn (primary), Cuiraecen</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Economy</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Agriculture, trade, military contracts</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Military</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Largest standing army in Anuire</span>
-            </div>
-
-            <!-- Accent bar -->
-            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--accent), var(--gold));"></div>
+            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--forest), var(--gold));"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <div data-sp-hide-empty="figures">
   <!-- Blood drip divider -->
-  <div class="py-10" style="background: var(--bg-primary);">
+  <div class="py-10" style="background: var(--bg-secondary);">
     <div class="divider-blood"></div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
        KEY NPCs
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain section-pad" style="background: var(--bg-primary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <!-- Section header -->
-      <div class="reveal mb-16">
+      <div class="reveal mb-14">
         <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span aria-hidden="true" style="color: var(--accent);">&#9632;</span>&ensp;Persons of Interest
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Figures of Note
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
-          Key <span class="word-accent">NPCs</span>
+          Key <span class="word-accent">Characters</span>
         </h2>
       </div>
 
-      <!-- NPC Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-
-        <!-- Prince Darien Avan -->
-        <div class="culture-block reveal rd1">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Prince Darien Avan</h3>
-              <span class="typo-label" style="color: var(--accent); font-size: 0.7rem;">Ruler of Avanil</span>
-            </div>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            The most powerful noble in Anuire. Avan is a master politician and capable military commander who believes absolutely in his divine right to rule. He is patient, calculating, and utterly ruthless when crossed. His court is a web of alliances and obligations that spans the continent.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--accent), transparent);"></div>
-        </div>
-
-        <!-- Aubrae Avan -->
-        <div class="culture-block reveal rd2">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09Z"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Aubrae Avan</h3>
-              <span class="typo-label" style="color: var(--gold); font-size: 0.7rem;">Heir Apparent</span>
-            </div>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            The Prince's eldest daughter and heir apparent. Intelligent and politically savvy, she serves as her father's chief diplomat and has been betrothed to various nobles as part of Avan's alliance-building strategy.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--gold), transparent);"></div>
-        </div>
-
-        <!-- Kaelin Dhoesone -->
-        <div class="culture-block reveal rd3">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--crimson-dim); border: 1px solid var(--border-hover);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--text-secondary);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0Z"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Kaelin Dhoesone</h3>
-              <span class="typo-label" style="color: var(--text-muted); font-size: 0.7rem;">Spymaster</span>
-            </div>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            Avan's spymaster and most trusted advisor. Little is known about this shadowy figure, but Avan's intelligence network is the envy of every ruler in Anuire.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--border-hover), transparent);"></div>
-        </div>
-
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-sp-slot="figures"></div>
     </div>
   </section>
+  </div>
 
+  <div data-sp-hide-empty="relations">
+  <!-- Blood drip divider -->
+  <div class="py-10" style="background: var(--bg-primary);">
+    <div class="divider-blood"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       POLITICAL LANDSCAPE
+       ══════════════════════════════════════════════════════ -->
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <!-- Section header -->
+      <div class="reveal mb-14">
+        <span class="typo-label block mb-6" style="color: var(--gold);">
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Threats & Alliances
+        </span>
+        <h2 class="typo-section-head" style="color: var(--text-primary);">
+          Political <span class="word-accent">Landscape</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-sp-slot="relations"></div>
+    </div>
+  </section>
+  </div>
+
+  <div data-sp-hide-empty="holdings">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-secondary);">
     <div class="divider-blood"></div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       POLITICAL SITUATION
+       HOLDINGS
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain section-pad" style="background: var(--bg-secondary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <!-- Section header -->
-      <div class="reveal mb-16">
+      <div class="reveal mb-14">
         <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span aria-hidden="true" style="color: var(--accent);">&#9632;</span>&ensp;Current Affairs
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Power Structure
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
-          Political <span class="word-accent">Situation</span>
+          Holdings & <span class="word-forest">Assets</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-
-        <!-- The Succession Crisis -->
-        <div class="domain-card p-8 reveal rd1">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/></svg>
-            </div>
-            <h3 class="font-impact text-xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">The Succession Crisis</h3>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            Avan's ongoing cold war with Boeruine for the Iron Throne defines the political landscape of all Anuire. Both powers maintain vast networks of allies and vassals, and every diplomatic maneuver, trade agreement, and military exercise is calculated against this great contest. Open war has been narrowly averted many times, but the tension grows with each passing season.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--accent), transparent);"></div>
-        </div>
-
-        <!-- The Southern Alliance -->
-        <div class="domain-card p-8 reveal rd2">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
-            </div>
-            <h3 class="font-impact text-xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">The Southern Alliance</h3>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            Prince Avan's network of vassal states and allied domains forms the most powerful political bloc in southern Anuire. Through marriage, treaty, and carefully applied economic leverage, Avan has assembled a coalition that could field an army capable of marching on the Imperial City &mdash; if only the moment were right.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--gold), transparent);"></div>
-        </div>
-
-        <!-- The Guilder Problem -->
-        <div class="domain-card p-8 reveal rd3">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--crimson-dim); border: 1px solid var(--border-hover);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--text-secondary);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <h3 class="font-impact text-xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">The Guilder Problem</h3>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            Powerful guilds operate within Avanil's borders with a degree of independence that gnaws at the Prince. Their wealth funds his armies, but their loyalty is to coin, not crown. Avan walks a knife's edge &mdash; squeeze too hard and the gold dries up; too soft and the merchants become a rival power unto themselves.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--border-hover), transparent);"></div>
-        </div>
-
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-sp-slot="holdings"></div>
     </div>
   </section>
+  </div>
 
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
@@ -975,202 +956,35 @@
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       HOLDINGS & POWER
-       ══════════════════════════════════════════════════════ -->
-  <section class="relative grain section-pad" style="background: var(--bg-primary); padding: 6rem 0;">
-    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
-      <!-- Section header -->
-      <div class="reveal mb-16">
-        <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span aria-hidden="true" style="color: var(--accent);">&#9632;</span>&ensp;Power Structure
-        </span>
-        <h2 class="typo-section-head" style="color: var(--text-primary);">
-          Holdings & <span class="word-accent">Power</span>
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-
-        <!-- Law Holdings -->
-        <div class="reveal rd1 p-8" style="background: var(--bg-card); border: 1px solid var(--border);">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Law Holdings</h3>
-            <span class="font-impact text-2xl" style="color: var(--accent);">Strong</span>
-          </div>
-          <p class="font-body text-sm mb-4" style="color: var(--text-secondary); line-height: 1.7;">
-            Avan maintains tight control over law in his core provinces. His courts are efficient, his tax collectors thorough, and dissent is dealt with swiftly. Few dare challenge the Prince's authority within his own borders.
-          </p>
-          <div class="holding-bar">
-            <div class="holding-bar-fill" style="--fill: 90%; background: linear-gradient(90deg, var(--accent), var(--crimson-bright));"></div>
-          </div>
-        </div>
-
-        <!-- Temple Holdings -->
-        <div class="reveal rd2 p-8" style="background: var(--bg-card); border: 1px solid var(--border);">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Temple Holdings</h3>
-            <span class="font-impact text-2xl" style="color: var(--gold);">Moderate</span>
-          </div>
-          <p class="font-body text-sm mb-4" style="color: var(--text-secondary); line-height: 1.7;">
-            The temples of Haelyn hold significant influence, and Avan has cultivated a careful relationship with the priesthood. Temple support lends legitimacy to his claim to the throne, though the clerics serve their god first.
-          </p>
-          <div class="holding-bar">
-            <div class="holding-bar-fill" style="--fill: 60%; background: linear-gradient(90deg, var(--gold), #e8c45a);"></div>
-          </div>
-        </div>
-
-        <!-- Guild Holdings -->
-        <div class="reveal rd3 p-8" style="background: var(--bg-card); border: 1px solid var(--border);">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Guild Holdings</h3>
-            <span class="font-impact text-2xl" style="color: var(--text-secondary);">Contested</span>
-          </div>
-          <p class="font-body text-sm mb-4" style="color: var(--text-secondary); line-height: 1.7;">
-            The guilds in Avanil are wealthy and influential, operating with more independence than the Prince would prefer. El-Hadid and other merchant princes control significant trade routes through Avan's territory.
-          </p>
-          <div class="holding-bar">
-            <div class="holding-bar-fill" style="--fill: 40%; background: linear-gradient(90deg, var(--border-hover), var(--text-muted));"></div>
-          </div>
-        </div>
-
-        <!-- Source Holdings -->
-        <div class="reveal rd4 p-8" style="background: var(--bg-card); border: 1px solid var(--border);">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Source Holdings</h3>
-            <span class="font-impact text-2xl" style="color: var(--text-muted);">Limited</span>
-          </div>
-          <p class="font-body text-sm mb-4" style="color: var(--text-secondary); line-height: 1.7;">
-            Avanil's highly developed provinces leave little untouched wilderness for source magic. What sources exist are minor, though Avan's court wizard maintains what magical resources are available.
-          </p>
-          <div class="holding-bar">
-            <div class="holding-bar-fill" style="--fill: 15%; background: linear-gradient(90deg, rgba(130,100,200,0.5), rgba(160,120,220,0.7));"></div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Military Summary -->
-      <div class="reveal mt-12 p-8 lg:p-10" style="background: var(--bg-card); border: 1px solid var(--accent); border-left: 3px solid var(--accent);">
-        <div class="flex flex-col md:flex-row md:items-center gap-6">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 flex items-center justify-center" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-2xl tracking-[0.1em] uppercase" style="color: var(--text-primary);">Military Strength</h3>
-              <span class="typo-label" style="color: var(--accent); font-size: 0.7rem;">Unmatched in Anuire</span>
-            </div>
-          </div>
-          <div class="md:ml-auto">
-            <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-              Avanil fields the largest standing army in Anuire &mdash; multiple units of elite knights, professional infantry, and siege engineers. The Prince's forces are well-equipped, well-trained, and personally loyal. His navy controls key coastal approaches and river trade routes.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Blood drip divider -->
-  <div class="py-10" style="background: var(--bg-secondary);">
-    <div class="divider-blood"></div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════════
        RELATED DOMAINS
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain section-pad" style="background: var(--bg-secondary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <!-- Section header -->
-      <div class="reveal mb-16">
+      <div class="reveal mb-12">
         <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span aria-hidden="true" style="color: var(--accent);">&#9632;</span>&ensp;Nearby Powers
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Explore More
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
-          Related <span class="word-accent">Domains</span>
+          Related <span class="word-gold">Domains</span>
         </h2>
       </div>
 
-      <!-- Domain links grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- Boeruine -->
-        <a href="boeruine.html" class="domain-card p-6 flex items-center gap-4 reveal rd1 group" style="text-decoration: none;">
-          <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09Z"/></svg>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-sp-slot="related">
+        <a href="../regions/anuire.html" class="related-link reveal rd4" data-sp-keep>
+          <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center" style="background: var(--accent-dim); border: 1px solid var(--accent);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
           </div>
-          <div>
-            <h3 class="font-impact text-lg tracking-[0.08em] uppercase" style="color: var(--text-primary);">Boeruine</h3>
-            <span class="typo-label" style="color: var(--accent); font-size: 0.5rem;">Rival Claimant</span>
+          <div class="flex-1">
+            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Anuire</h3>
+            <span class="font-body text-sm" style="color: var(--text-secondary);">Back to Anuire</span>
           </div>
-          <svg class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-        </a>
-
-        <!-- Roesone -->
-        <a href="roesone.html" class="domain-card p-6 flex items-center gap-4 reveal rd2 group" style="text-decoration: none;">
-          <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg>
-          </div>
-          <div>
-            <h3 class="font-impact text-lg tracking-[0.08em] uppercase" style="color: var(--text-primary);">Roesone</h3>
-            <span class="typo-label" style="color: var(--gold); font-size: 0.5rem;">Southern Neighbor</span>
-          </div>
-          <svg class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-        </a>
-
-        <!-- Medoere -->
-        <a href="medoere.html" class="domain-card p-6 flex items-center gap-4 reveal rd3 group" style="text-decoration: none;">
-          <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-          </div>
-          <div>
-            <h3 class="font-impact text-lg tracking-[0.08em] uppercase" style="color: var(--text-primary);">Medoere</h3>
-            <span class="typo-label" style="color: var(--gold); font-size: 0.5rem;">Theocratic Neighbor</span>
-          </div>
-          <svg class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-        </a>
-
-        <!-- Elinie -->
-        <a href="elinie.html" class="domain-card p-6 flex items-center gap-4 reveal rd4 group" style="text-decoration: none;">
-          <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-          </div>
-          <div>
-            <h3 class="font-impact text-lg tracking-[0.08em] uppercase" style="color: var(--text-primary);">Elinie</h3>
-            <span class="typo-label" style="color: var(--gold); font-size: 0.5rem;">Eastern March</span>
-          </div>
-          <svg class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-        </a>
-
-        <!-- Tuornen -->
-        <a href="tuornen.html" class="domain-card p-6 flex items-center gap-4 reveal rd5 group" style="text-decoration: none;">
-          <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/></svg>
-          </div>
-          <div>
-            <h3 class="font-impact text-lg tracking-[0.08em] uppercase" style="color: var(--text-primary);">Tuornen</h3>
-            <span class="typo-label" style="color: var(--gold); font-size: 0.5rem;">Northern Border</span>
-          </div>
-          <svg class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-        </a>
-
-        <!-- Back to Anuire -->
-        <a href="../regions/anuire.html" class="domain-card p-6 flex items-center gap-4 reveal rd6 group" style="text-decoration: none; border-color: var(--gold);">
-          <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
-          </div>
-          <div>
-            <h3 class="font-impact text-lg tracking-[0.08em] uppercase" style="color: var(--gold);">Back to Anuire</h3>
-            <span class="typo-label" style="color: var(--text-muted); font-size: 0.5rem;">Region Overview</span>
-          </div>
-          <svg class="w-5 h-5 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--text-muted);"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
         </a>
 
       </div>
     </div>
   </section>
-
   <!-- ══════════════════════════════════════════════════════
        FOOTER
        ══════════════════════════════════════════════════════ -->
@@ -1186,13 +1000,13 @@
           </p>
           <div class="flex gap-4 mt-6">
             <a href="https://discord.gg/birthright" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Discord">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
             </a>
             <a href="/forum" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Forum">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
             </a>
             <a href="../wiki.html?title=Avanil" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Wiki">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
             </a>
           </div>
         </div>
@@ -1223,7 +1037,7 @@
       <!-- Bottom bar -->
       <div class="mt-16 pt-8 flex flex-col md:flex-row items-center justify-between gap-4" style="border-top: 1px solid var(--border);">
         <p class="font-body text-sm" style="color: var(--text-muted);">
-          &copy; Birthright.net community. Birthright, D&amp;D, and Wizards of the Coast are trademarks of Hasbro, Inc.
+          &copy; Birthright.net community. Birthright, D&D, and Wizards of the Coast are trademarks of Hasbro, Inc.
         </p>
         <p class="font-impact text-xs tracking-[0.2em] uppercase" style="color: var(--text-muted);">
           The blood endures
@@ -1318,18 +1132,6 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
     reveals.forEach(el => revealObs.observe(el));
 
-    // === HOLDING BAR ANIMATION ===
-    const holdingBars = document.querySelectorAll('.holding-bar-fill');
-    const barObs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          barObs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    holdingBars.forEach(el => barObs.observe(el));
-
     // === BLOOD DRIP DIVIDERS — restart on scroll ===
     const drips = document.querySelectorAll('.divider-blood');
     const dripObs = new IntersectionObserver((entries) => {
@@ -1342,7 +1144,27 @@
       });
     }, { threshold: 0.5 });
     drips.forEach(el => dripObs.observe(el));
+
+    // === PROVINCE BAR ANIMATION ===
+    const bars = document.querySelectorAll('.province-bar-fill');
+    const barObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const target = e.target;
+          const finalWidth = target.style.width;
+          target.style.width = '0%';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              target.style.width = finalWidth;
+            });
+          });
+          barObs.unobserve(target);
+        }
+      });
+    }, { threshold: 0.3 });
+    bars.forEach(el => barObs.observe(el));
   </script>
 
+  <script src="/site-page.js?v=6" defer></script>
 </body>
 </html>

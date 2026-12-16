@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TUORNEN — Won from Alamie, Held by Will | Birthright.net</title>
-  <meta name="description" content="Tuornen, the river duchy west of the Tuor in Anuire, ruled by Duchess Laela Flaertes and wedged between two claimants to the Iron Throne.">
-  <meta property="og:title" content="Tuornen — Won from Alamie, Held by Will">
+  <title>TUORNEN — Won from Alamie, held by will | Birthright.net</title>
+  <meta name="description" content="The river duchy west of the Tuor, wedged between two claimants to the Iron Throne.">
+  <meta property="og:title" content="Tuornen — Won from Alamie, held by will">
   <meta property="og:description" content="The river duchy west of the Tuor, wedged between two claimants to the Iron Throne.">
   <meta property="og:image" content="../brand_assets/anuire%20800x600.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="showcase-title" content="Tuornen">
+  <meta name="showcase-type" content="domain">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +69,7 @@
       --overlay-heavy: rgba(6, 6, 6, 0.92);
       --overlay-medium: rgba(6, 6, 6, 0.7);
       --hero-text-shadow: 0 4px 30px rgba(0,0,0,0.8);
-      /* Forest-specific accent for Tuornen */
+      /* Forest accent (domain look of the Tuornen pilot) */
       --forest: #2d6b3f;
       --forest-dim: rgba(45, 107, 63, 0.15);
       --forest-glow: rgba(45, 107, 63, 0.25);
@@ -611,7 +613,10 @@
 #wiki-article ul, #wiki-article ol { color: var(--text-secondary); }
 #wiki-article hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 /* === BIRTHRIGHT APEX PATCH END === */
+    /* Edit / History / Log-in links: site-page.js shows the right ones after the login check */
+    [data-sp-edit][hidden], [data-sp-history][hidden], [data-sp-login][hidden] { display: none !important; }
 </style>
+
 </head>
 
 <body>
@@ -676,12 +681,12 @@
   </nav>
 
   <!-- ══════════════════════════════════════════════════════
-       HERO — TUORNEN TITLE CARD (60vh)
+       HERO — TUORNEN TITLE CARD
        ══════════════════════════════════════════════════════ -->
   <section class="relative flex flex-col items-center justify-end grain overflow-hidden" style="min-height: 60vh; background: var(--bg-primary);">
     <!-- BG Image -->
     <div class="absolute inset-0">
-      <img src="../brand_assets/anuire%20800x600.png" data-fallback="../brand_assets/anuire%20800x600.png" alt="Tuornen" class="w-full h-full object-cover" style="opacity: 0.5; mix-blend-mode: luminosity;">
+      <img src="../brand_assets/anuire%20800x600.png" alt="Tuornen" class="w-full h-full object-cover" style="opacity: 0.5; mix-blend-mode: luminosity;">
       <!-- Forest color treatment -->
       <div class="absolute inset-0" style="background: var(--forest); mix-blend-mode: multiply; opacity: 0.2;"></div>
       <div class="absolute inset-0" style="background: var(--accent); mix-blend-mode: multiply; opacity: 0.08;"></div>
@@ -692,11 +697,11 @@
     <div class="absolute inset-0" style="background: radial-gradient(ellipse at center 40%, transparent 30%, var(--bg-primary) 80%);"></div>
 
     <!-- Scanline -->
-    <div class="absolute inset-0 z-[2] pointer-events-none" style="background: radial-gradient(ellipse at 30% 70%, rgba(20,80,40,0.25), transparent 60%), radial-gradient(circle at 70% 30%, rgba(120,140,180,0.1), transparent 40%);"></div>
+    <div class="absolute inset-0 z-[2] pointer-events-none" style="background: radial-gradient(ellipse at 30% 70%, var(--hero-glow, rgba(20,80,40,0.25)), transparent 60%), radial-gradient(circle at 70% 30%, rgba(120,140,180,0.1), transparent 40%);"></div>
     <div class="hero-scanline"></div>
 
     <!-- Content -->
-    <div class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12 pt-28 lg:pt-0 pb-16 lg:pb-24 w-full">
+    <div class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12 pt-28 lg:pt-32 pb-16 lg:pb-24 w-full">
       <!-- Breadcrumb -->
       <div class="anim-fade-up anim-d1 mb-6">
         <nav class="flex items-center gap-2 typo-label" style="color: var(--text-muted); font-size: 0.7rem;" aria-label="Breadcrumb">
@@ -730,11 +735,12 @@
           Read on Wiki
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
         </a>
-        <a href="/wiki/index.php?title=Showcase:Tuornen&amp;action=edit" class="btn-ghost" data-sp-edit>
+        <a href="/wiki/index.php?title=Showcase:Tuornen&amp;action=edit" class="btn-ghost" data-sp-edit hidden>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Z"/></svg>
           Edit this page
         </a>
-        <a href="/wiki/index.php?title=Showcase:Tuornen&amp;action=history" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-history>History</a>
+        <a href="/wiki/index.php?title=Showcase:Tuornen&amp;action=history" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-history hidden>History</a>
+        <a href="/wiki/index.php?title=Special:UserLogin&amp;returnto=brstatic:domains/tuornen.html" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-login hidden>Log in to edit</a>
         <a href="../regions/anuire.html" class="btn-ghost">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
           Back to Anuire
@@ -749,6 +755,7 @@
     </div>
   </section>
 
+  <div data-sp-hide-empty="facts provinces">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
     <div class="divider-blood"></div>
@@ -761,8 +768,8 @@
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
 
-        <!-- Left: Ruler & Key Info -->
-        <div class="lg:col-span-5 reveal-left">
+        <!-- Left: Ruler & Key Info (hidden when the wiki has no ruler facts) -->
+        <div class="lg:col-span-5 reveal-left" data-sp-hide-empty="facts">
           <span class="typo-label block mb-6" style="color: var(--accent);">
             <span style="color: var(--accent);">&#9632;</span>&ensp;Domain Profile
           </span>
@@ -793,7 +800,7 @@
         </div>
 
         <!-- Right: Provinces -->
-        <div class="lg:col-span-7 reveal-right">
+        <div class="lg:col-span-7 reveal-right" data-sp-hide-empty="provinces">
           <div class="stat-block p-8">
             <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8" style="color: var(--gold);">
               Provinces
@@ -821,6 +828,7 @@
       </div>
     </div>
   </section>
+  </div>
 
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
@@ -840,7 +848,7 @@
             <span style="color: var(--accent);">&#9632;</span>&ensp;Overview
           </span>
           <h2 class="typo-section-head mb-8" style="color: var(--text-primary);">
-            Carved From <span class="word-accent">Alamie</span><br>Held Ever Since
+            Lore &amp; <span class="word-accent">History</span>
           </h2>
           <div class="space-y-6 font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;" data-sp-slot="intro"></div>
         </div>
@@ -864,6 +872,7 @@
     </div>
   </section>
 
+  <div data-sp-hide-empty="figures">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-secondary);">
     <div class="divider-blood"></div>
@@ -887,7 +896,9 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-sp-slot="figures"></div>
     </div>
   </section>
+  </div>
 
+  <div data-sp-hide-empty="relations">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
     <div class="divider-blood"></div>
@@ -911,7 +922,9 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-sp-slot="relations"></div>
     </div>
   </section>
+  </div>
 
+  <div data-sp-hide-empty="holdings">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-secondary);">
     <div class="divider-blood"></div>
@@ -935,6 +948,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-sp-slot="holdings"></div>
     </div>
   </section>
+  </div>
 
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
@@ -963,7 +977,7 @@
           </div>
           <div class="flex-1">
             <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Anuire</h3>
-            <span class="font-body text-sm" style="color: var(--text-secondary);">Back to the Heartlands of Cerilia</span>
+            <span class="font-body text-sm" style="color: var(--text-secondary);">Back to Anuire</span>
           </div>
           <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--text-muted);"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
         </a>
@@ -971,7 +985,6 @@
       </div>
     </div>
   </section>
-
   <!-- ══════════════════════════════════════════════════════
        FOOTER
        ══════════════════════════════════════════════════════ -->
@@ -1152,6 +1165,6 @@
     bars.forEach(el => barObs.observe(el));
   </script>
 
-  <script src="/site-page.js?v=4" data-showcase="Tuornen" defer></script>
+  <script src="/site-page.js?v=6" defer></script>
 </body>
 </html>

@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-region="khinasi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KHINASI — The Sunlit Lands | Birthright.net</title>
-  <meta name="description" content="Explore the Khinasi lands — desert cities of learning and trade where merchants hold more power than kings and magic is honored as the highest art.">
-  <meta property="og:title" content="Khinasi — The Sunlit Lands | Birthright.net">
-  <meta property="og:description" content="Desert cities of learning and trade where merchants hold more power than kings and magic is honored as the highest art.">
+  <title>KHINASI — Rich cities under the protection of a dead hero, and the monsters at their gates | Birthright.net</title>
+  <meta name="description" content="The warm south-east of Cerilia, land of the Basarji city-states, from the dry plains to the rain forests and islands of the Sea of Dragons.">
+  <meta property="og:title" content="Khinasi — Rich cities under the protection of a dead hero, and the monsters at their gates">
+  <meta property="og:description" content="The warm south-east of Cerilia, land of the Basarji city-states, from the dry plains to the rain forests and islands of the Sea of Dragons.">
   <meta property="og:image" content="../brand_assets/khinasi%20800x600.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="showcase-title" content="Khinasi">
+  <meta name="showcase-type" content="region">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,6 +40,8 @@
        ═══════════════════════════════════════════ */
     :root {
       --transition-theme: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      --accent: #c41e1e;
+      --accent-dim: rgba(196, 30, 30, 0.15);
     }
 
     [data-theme="dark"] {
@@ -57,21 +61,18 @@
       --crimson-bright: #ff2e2e;
       --border: rgba(255, 255, 255, 0.06);
       --border-hover: rgba(255, 255, 255, 0.12);
-      --overlay-heavy: rgba(6, 6, 6, 0.92);
-      --overlay-medium: rgba(6, 6, 6, 0.7);
-      --overlay-light: rgba(6, 6, 6, 0.4);
       --shadow-color: rgba(0, 0, 0, 0.6);
       --nav-bg: rgba(6, 6, 6, 0.85);
       --grain-opacity: 0.035;
       --logo-filter: none;
-      --hero-text-shadow: 0 4px 30px rgba(0,0,0,0.8);
       --card-hover-shadow: 0 30px 80px rgba(0,0,0,0.7);
-      --invert: 0;
-      /* Khinasi accent */
-      --accent: #c49a18;
-      --accent-dim: rgba(196, 154, 24, 0.12);
-      --accent-bright: #e0b020;
-      --accent-glow: rgba(196, 154, 24, 0.25);
+      --overlay-heavy: rgba(6, 6, 6, 0.92);
+      --overlay-medium: rgba(6, 6, 6, 0.7);
+      --hero-text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+      /* Forest accent (domain look of the Tuornen pilot) */
+      --forest: #2d6b3f;
+      --forest-dim: rgba(45, 107, 63, 0.15);
+      --forest-glow: rgba(45, 107, 63, 0.25);
     }
 
     [data-theme="light"] {
@@ -91,21 +92,19 @@
       --crimson-bright: #b82020;
       --border: rgba(26, 21, 16, 0.10);
       --border-hover: rgba(26, 21, 16, 0.20);
-      --overlay-heavy: rgba(245, 245, 243, 0.92);
-      --overlay-medium: rgba(245, 245, 243, 0.75);
-      --overlay-light: rgba(245, 245, 243, 0.4);
       --shadow-color: rgba(0, 0, 0, 0.12);
       --nav-bg: rgba(245, 245, 243, 0.92);
       --grain-opacity: 0.03;
       --logo-filter: none;
-      --hero-text-shadow: 0 2px 15px rgba(245,245,243,0.5);
       --card-hover-shadow: 0 20px 60px rgba(0,0,0,0.10);
-      --invert: 0;
-      /* Khinasi accent light */
-      --accent: #8a6c08;
-      --accent-dim: rgba(138, 108, 8, 0.12);
-      --accent-bright: #a68210;
-      --accent-glow: rgba(138, 108, 8, 0.18);
+      --overlay-heavy: rgba(245, 245, 243, 0.92);
+      --overlay-medium: rgba(245, 245, 243, 0.75);
+      --hero-text-shadow: 0 2px 15px rgba(245,245,243,0.5);
+      --accent: #8b1a1a;
+      --accent-dim: rgba(139, 26, 26, 0.12);
+      --forest: #1e5430;
+      --forest-dim: rgba(30, 84, 48, 0.12);
+      --forest-glow: rgba(30, 84, 48, 0.18);
     }
 
     /* ═══════════════════════════════════════════
@@ -123,7 +122,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    *:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    *:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
     ::selection {
       background: var(--accent);
@@ -132,7 +131,7 @@
 
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg-primary); }
-    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
 
     /* ═══════════════════════════════════════════
        GRAIN TEXTURE
@@ -144,7 +143,7 @@
     }
 
     /* ═══════════════════════════════════════════
-       TYPOGRAPHY
+       AGGRESSIVE TYPOGRAPHY
        ═══════════════════════════════════════════ */
     .typo-mega {
       font-family: 'Bebas Neue', sans-serif;
@@ -189,14 +188,15 @@
       transform: skewX(-8deg);
     }
 
-    .word-gold { color: var(--gold); }
-
-    .text-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
+    .word-gold {
+      color: var(--gold);
     }
-    .text-stack > * { line-height: 0.88; }
+
+    .word-forest {
+      display: inline-block;
+      color: var(--forest);
+      text-shadow: 0 0 40px var(--forest-dim);
+    }
 
     /* ═══════════════════════════════════════════
        ANIMATIONS
@@ -209,23 +209,6 @@
       from { opacity: 0; }
       to { opacity: 1; }
     }
-    @keyframes slideInLeft {
-      from { opacity: 0; transform: translateX(-60px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(60px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes pulse-glow {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 0.8; }
-    }
-    @keyframes float-particle {
-      0% { transform: translateY(0) scale(0); opacity: 0; }
-      10% { opacity: 0.6; transform: translateY(-10vh) scale(1); }
-      100% { transform: translateY(-100vh) scale(0.2); opacity: 0; }
-    }
     @keyframes blood-drip {
       0% { height: 0; opacity: 0; }
       20% { opacity: 1; }
@@ -235,13 +218,15 @@
       0% { transform: translateX(-100%); }
       100% { transform: translateX(100vw); }
     }
-    @keyframes shimmer {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
     }
-    @keyframes heatHaze {
-      0%, 100% { transform: translateY(0) scaleY(1); }
-      50% { transform: translateY(-2px) scaleY(1.002); }
+    @keyframes leafDrift {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
     }
 
     .anim-fade-up { opacity: 0; animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -274,6 +259,7 @@
     .rd3 { transition-delay: 0.45s; }
     .rd4 { transition-delay: 0.6s; }
     .rd5 { transition-delay: 0.75s; }
+    .rd6 { transition-delay: 0.9s; }
 
     /* ═══════════════════════════════════════════
        NAV
@@ -297,14 +283,12 @@
       text-decoration: none;
       transition: color 0.3s;
     }
-    .nav-link:hover { color: var(--accent); }
+    .nav-link:hover { color: var(--gold); }
     .nav-link::after {
       content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 2px;
       background: var(--accent); transition: width 0.3s, left 0.3s;
     }
     .nav-link:hover::after { width: 100%; left: 0; }
-    .nav-link.active { color: var(--accent); }
-    .nav-link.active::after { width: 100%; left: 0; }
 
     /* Theme toggle */
     .theme-toggle {
@@ -317,14 +301,14 @@
     .theme-toggle::after {
       content: ''; position: absolute; top: 2px; left: 2px;
       width: 18px; height: 18px; border-radius: 50%;
-      background: var(--accent);
+      background: var(--gold);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       box-shadow: 0 1px 3px var(--shadow-color);
     }
     [data-theme="light"] .theme-toggle::after {
       transform: translateX(20px);
     }
-    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle:hover { border-color: var(--gold); }
 
     /* Mobile nav */
     .mobile-nav {
@@ -339,22 +323,23 @@
        ═══════════════════════════════════════════ */
     .hero-scanline {
       position: absolute; top: 0; left: 0; width: 200px; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      background: linear-gradient(90deg, transparent, var(--forest), transparent);
       opacity: 0.3;
       animation: horizontalScan 8s linear infinite;
     }
 
     /* ═══════════════════════════════════════════
-       CARDS
+       CARDS & BLOCKS
        ═══════════════════════════════════════════ */
     .domain-card {
-      position: relative; overflow: hidden;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.5s, background var(--transition-theme);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s, background var(--transition-theme);
+      position: relative;
+      overflow: hidden;
     }
     .domain-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-4px);
       border-color: var(--accent);
       box-shadow: 0 0 40px var(--accent-dim), var(--card-hover-shadow);
     }
@@ -369,32 +354,93 @@
     }
     .domain-card:hover::before { opacity: 1; }
 
-    .region-card {
-      position: relative; overflow: hidden; cursor: pointer;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s;
-    }
-    .region-card:hover {
-      transform: translateY(-6px) scale(1.01);
-      box-shadow: var(--card-hover-shadow);
-    }
-    .region-card img {
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .region-card:hover img {
-      transform: scale(1.08);
-    }
-
-    .culture-card {
-      position: relative;
+    .culture-block {
+      padding: 2.5rem;
       background: var(--bg-card);
       border: 1px solid var(--border);
+      position: relative;
+      transition: border-color 0.4s, box-shadow 0.4s, background var(--transition-theme);
+    }
+    .culture-block:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 40px var(--gold-dim);
+    }
+    .culture-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent), var(--gold));
+    }
+
+    .npc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s, background var(--transition-theme);
     }
-    .culture-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow: 0 0 50px var(--accent-dim), var(--card-hover-shadow);
+    .npc-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--forest);
+      box-shadow: 0 0 40px var(--forest-dim), var(--card-hover-shadow);
     }
+    .npc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--forest), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .npc-card:hover::before { opacity: 1; }
+
+    .stat-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: background var(--transition-theme), border-color var(--transition-theme);
+    }
+
+    .province-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .province-row:last-child { border-bottom: none; }
+
+    .province-bar {
+      height: 4px;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+    .province-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Related domain links */
+    .related-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+    }
+    .related-link:hover {
+      transform: translateX(6px);
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-dim);
+    }
+    .related-link:active { transform: translateX(2px); }
 
     /* ═══════════════════════════════════════════
        DIVIDERS
@@ -416,7 +462,7 @@
     }
 
     /* ═══════════════════════════════════════════
-       BUTTONS
+       CTA BUTTONS
        ═══════════════════════════════════════════ */
     .btn-primary {
       display: inline-flex; align-items: center; gap: 0.75rem;
@@ -433,7 +479,7 @@
       transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
     }
     .btn-primary:hover {
-      background: var(--accent-bright);
+      background: var(--crimson-bright);
       transform: scale(1.03);
       box-shadow: 0 0 50px var(--accent-dim), 0 10px 40px rgba(0,0,0,0.3);
     }
@@ -454,61 +500,31 @@
       transition: transform 0.3s, border-color 0.3s, color 0.3s;
     }
     .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--gold);
+      color: var(--gold);
       transform: scale(1.03);
     }
     .btn-ghost:active { transform: scale(0.97); }
 
     /* ═══════════════════════════════════════════
-       KHINASI-SPECIFIC
+       FACT ITEM
        ═══════════════════════════════════════════ */
-
-    /* Desert heat haze on hero */
-    .heat-haze {
-      animation: heatHaze 4s ease-in-out infinite;
-    }
-
-    /* Geometric arabesque ornament */
-    .arabesque {
-      position: relative;
-    }
-    .arabesque::before,
-    .arabesque::after {
-      content: '';
-      position: absolute;
-      width: 40px; height: 40px;
-      border: 1px solid var(--accent);
-      opacity: 0.2;
-    }
-    .arabesque::before { top: -8px; left: -8px; border-right: none; border-bottom: none; }
-    .arabesque::after { bottom: -8px; right: -8px; border-left: none; border-top: none; }
-
-    /* Fact item */
     .fact-item {
       padding: 1.25rem 0;
       border-bottom: 1px solid var(--border);
     }
     .fact-item:last-child { border-bottom: none; }
 
-    /* Domain index number */
-    .domain-index {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 4rem;
-      line-height: 1;
-      color: var(--accent);
-      opacity: 0.12;
-      position: absolute;
-      top: 1rem;
-      right: 1.5rem;
-    }
-
-    /* Section transitions */
+    /* ═══════════════════════════════════════════
+       SECTION TRANSITIONS
+       ═══════════════════════════════════════════ */
     section {
       transition: background var(--transition-theme);
     }
 
-    /* Mobile responsive */
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════ */
     @media (max-width: 768px) {
       .typo-mega { font-size: clamp(2.8rem, 12vw, 4.5rem); }
       .typo-section-head { font-size: clamp(2.5rem, 10vw, 4rem); }
@@ -597,7 +613,14 @@
 #wiki-article ul, #wiki-article ol { color: var(--text-secondary); }
 #wiki-article hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 /* === BIRTHRIGHT APEX PATCH END === */
+    /* Edit / History / Log-in links: site-page.js shows the right ones after the login check */
+    [data-sp-edit][hidden], [data-sp-history][hidden], [data-sp-login][hidden] { display: none !important; }
 </style>
+  <style>
+    /* Region colours for khinasi (from the pre-rollout page) */
+    [data-region="khinasi"][data-theme="dark"] { --accent: #c49a18; --accent-dim: rgba(196, 154, 24, 0.12); --accent-glow: rgba(196, 154, 24, 0.25); --accent-bright: #e0b020; --forest: var(--accent); --forest-dim: var(--accent-dim); --forest-glow: var(--accent-glow); --hero-glow: rgba(196, 154, 24, 0.25); }
+    [data-region="khinasi"][data-theme="light"] { --accent: #8a6c08; --accent-dim: rgba(138, 108, 8, 0.12); --accent-glow: rgba(138, 108, 8, 0.18); --accent-bright: #a68210; --forest: var(--accent); --forest-dim: var(--accent-dim); --forest-glow: var(--accent-glow); --hero-glow: rgba(138, 108, 8, 0.18); }
+  </style>
 </head>
 
 <body>
@@ -620,7 +643,7 @@
         <a href="../index.html#regions" class="nav-link">Regions</a>
         <a href="../tour.html" class="nav-link">Tour</a>
         <a href="../compendium.html" class="nav-link">Compendium</a>
-        <a href="../wiki.html" class="nav-link">Wiki</a>
+        <a href="../wiki.html?title=Khinasi" class="nav-link">Wiki</a>
         <a href="../index.html#community" class="nav-link">Community</a>
       </div>
 
@@ -651,7 +674,7 @@
       <a href="../bloodlines.html" class="mobile-link py-4 font-impact text-lg tracking-[0.15em] uppercase border-b" style="color: var(--text-secondary); border-color: var(--border);">Bloodlines</a>
       <a href="../index.html#regions" class="mobile-link py-4 font-impact text-lg tracking-[0.15em] uppercase border-b" style="color: var(--text-secondary); border-color: var(--border);">Regions</a>
       <a href="../tour.html" class="mobile-link py-4 font-impact text-lg tracking-[0.15em] uppercase border-b" style="color: var(--text-secondary); border-color: var(--border);">Tour</a>
-      <a href="../wiki.html" class="mobile-link py-4 font-impact text-lg tracking-[0.15em] uppercase border-b" style="color: var(--text-secondary); border-color: var(--border);">Wiki</a>
+      <a href="../wiki.html?title=Khinasi" class="mobile-link py-4 font-impact text-lg tracking-[0.15em] uppercase border-b" style="color: var(--text-secondary); border-color: var(--border);">Wiki</a>
       <a href="../index.html#community" class="mobile-link py-4 font-impact text-lg tracking-[0.15em] uppercase border-b" style="color: var(--text-secondary); border-color: var(--border);">Community</a>
 
       <a href="https://discord.gg/birthright" class="mt-8 btn-primary justify-center" style="font-size: 0.9rem;">
@@ -662,390 +685,222 @@
   </nav>
 
   <!-- ══════════════════════════════════════════════════════
-       HERO — Desert Gold Sunset
+       HERO — KHINASI TITLE CARD
        ══════════════════════════════════════════════════════ -->
-  <section class="relative min-h-screen flex flex-col items-center justify-end grain overflow-hidden" style="background: var(--bg-primary);">
-    <!-- Region Art BG -->
+  <section class="relative flex flex-col items-center justify-end grain overflow-hidden" style="min-height: 60vh; background: var(--bg-primary);">
+    <!-- BG Image -->
     <div class="absolute inset-0">
-      <img src="../brand_assets/khinasi%20800x600.png" alt="Khinasi" class="w-full h-full object-cover" style="object-position: center 30%;">
-      <!-- Color treatment layer -->
-      <div class="absolute inset-0" style="background: rgba(196, 154, 24, 0.15); mix-blend-mode: multiply;"></div>
+      <img src="../brand_assets/khinasi%20800x600.png" alt="Khinasi" class="w-full h-full object-cover" style="opacity: 0.5; mix-blend-mode: luminosity;">
+      <!-- Forest color treatment -->
+      <div class="absolute inset-0" style="background: var(--forest); mix-blend-mode: multiply; opacity: 0.2;"></div>
+      <div class="absolute inset-0" style="background: var(--accent); mix-blend-mode: multiply; opacity: 0.08;"></div>
     </div>
+    <!-- Gradient overlays -->
+    <div class="absolute inset-0" style="background: linear-gradient(to top, var(--bg-primary) 0%, transparent 50%);"></div>
+    <div class="absolute inset-0" style="background: linear-gradient(to bottom, var(--bg-primary) 0%, transparent 35%);"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at center 40%, transparent 30%, var(--bg-primary) 80%);"></div>
 
-    <!-- Desert heat gradient overlays -->
-    <div class="absolute inset-0" style="background: radial-gradient(ellipse 120% 80% at 50% 20%, transparent 30%, var(--bg-primary) 85%);"></div>
-    <div class="absolute bottom-0 left-0 right-0 h-[65%]" style="background: linear-gradient(to top, var(--bg-primary) 8%, rgba(6,6,6,0.6) 45%, transparent 100%);"></div>
-    <div class="absolute inset-0" style="background: linear-gradient(to right, var(--bg-primary) 0%, transparent 40%); opacity: 0.6;"></div>
-
-    <!-- Warm amber radial glow -->
-    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 60% 40% at 60% 30%, rgba(196,154,24,0.08) 0%, transparent 70%);"></div>
-
-    <!-- Scan line -->
+    <!-- Scanline -->
+    <div class="absolute inset-0 z-[2] pointer-events-none" style="background: radial-gradient(ellipse at 30% 70%, var(--hero-glow, rgba(20,80,40,0.25)), transparent 60%), radial-gradient(circle at 70% 30%, rgba(120,140,180,0.1), transparent 40%);"></div>
     <div class="hero-scanline"></div>
 
-    <!-- Particles -->
-    <div id="particles" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
-
-    <!-- Hero Content -->
-    <div class="relative z-10 w-full max-w-[1600px] mx-auto px-5 md:px-6 lg:px-12 mt-auto pb-8 md:pb-16 lg:pb-24">
-      <!-- Label -->
-      <div class="anim-fade-up anim-d2 mb-4">
-        <span class="typo-label" style="color: var(--accent);">&#9608;&#9608; The Sunlit Lands</span>
+    <!-- Content -->
+    <div class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12 pt-28 lg:pt-32 pb-16 lg:pb-24 w-full">
+      <!-- Breadcrumb -->
+      <div class="anim-fade-up anim-d1 mb-6">
+        <nav class="flex items-center gap-2 typo-label" style="color: var(--text-muted); font-size: 0.7rem;" aria-label="Breadcrumb">
+          <a href="../index.html#regions" class="transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted);">Cerilia</a>
+          <span style="color: var(--accent);">&#9656;</span>
+          <span style="color: var(--accent);">Khinasi</span>
+        </nav>
       </div>
 
-      <!-- MAIN HEADING -->
-      <div class="anim-fade-up anim-d3 text-stack mb-6">
-        <span class="typo-mega" style="color: var(--text-primary); text-shadow: var(--hero-text-shadow);">KHINASI</span>
-      </div>
+      <!-- Main title -->
+      <h1 class="typo-mega anim-fade-up anim-d2" style="text-shadow: var(--hero-text-shadow);">
+        <span class="word-accent" style="transform: rotate(-2deg) scale(1.02);">Khinasi</span>
+      </h1>
 
-      <!-- Subtitle -->
-      <p class="anim-fade-up anim-d4 max-w-xl text-xl md:text-2xl" style="color: var(--text-secondary); line-height: 1.65; font-weight: 300;">
-        Desert cities of learning and trade where merchants hold more power than kings and magic is honored as the highest art.
+      <!-- Subtitle (text from wiki page Showcase:Khinasi via /site-page.js) -->
+      <p class="anim-fade-up anim-d3 font-body text-lg lg:text-xl max-w-2xl mt-6" style="color: var(--text-secondary); line-height: 1.7;">
+        <span class="font-display font-semibold" style="color: var(--forest);" data-sp-slot="tagline"></span> <span data-sp-slot="subtitle"></span>
       </p>
+      <!-- Shown when the wiki text cannot be loaded (no JS, or API error) -->
+      <p class="font-body text-base max-w-2xl mt-6 p-4" style="color: var(--text-secondary); border: 1px solid var(--border); background: var(--bg-card);" data-sp-status hidden></p>
+      <noscript>
+        <style>[data-sp-section]{display:none !important}</style>
+        <p class="font-body text-base max-w-2xl mt-6 p-4" style="color: var(--text-secondary); border: 1px solid var(--border);">
+          This page loads its text from the wiki. Read it on the wiki: <a href="/wiki/index.php/Showcase:Khinasi" style="color: var(--gold); text-decoration: underline;">Showcase:Khinasi</a>
+        </p>
+      </noscript>
 
       <!-- CTA -->
-      <div class="anim-fade-up anim-d5 flex flex-wrap gap-4 mt-10">
-        <a href="../wiki.html" class="btn-primary">
-          Explore the Wiki
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      <div class="anim-fade-up anim-d4 mt-8 flex flex-wrap items-center gap-4">
+        <a href="../wiki.html?title=Khinasi" class="btn-primary">
+          Read on Wiki
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="/wiki/index.php?title=Showcase:Khinasi&amp;action=edit" class="btn-ghost" data-sp-edit hidden>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Z"/></svg>
+          Edit this page
+        </a>
+        <a href="/wiki/index.php?title=Showcase:Khinasi&amp;action=history" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-history hidden>History</a>
+        <a href="/wiki/index.php?title=Special:UserLogin&amp;returnto=brstatic:regions/khinasi.html" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-login hidden>Log in to edit</a>
+        <a href="../index.html#regions" class="btn-ghost">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+          Back to Cerilia
         </a>
       </div>
     </div>
 
-    <!-- Bottom edge geometric accent -->
-    <div class="absolute bottom-0 left-0 right-0 h-px" style="background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.3;"></div>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 anim-fade-up anim-d5">
+      <span class="typo-label" style="color: var(--text-muted); font-size: 0.7rem;">Scroll</span>
+      <div class="w-px h-8" style="background: linear-gradient(to bottom, var(--forest), transparent);"></div>
+    </div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════
-       OVERVIEW — Asymmetric Layout
-       ══════════════════════════════════════════════════════ -->
-  <section class="relative grain overflow-hidden" style="background: var(--bg-secondary);">
+  <!-- Blood drip divider -->
+  <div class="py-10" style="background: var(--bg-primary);">
     <div class="divider-blood"></div>
+  </div>
 
-    <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-24 lg:py-40">
-      <!-- Section label -->
-      <div class="reveal mb-16 lg:mb-24">
-        <span class="typo-label" style="color: var(--accent);">&#9608; 01</span>
-        <div class="mt-4 typo-section-head text-stack">
-          <span style="color: var(--text-primary);">THE <span class="word-accent">SUNLIT</span></span>
-          <span style="color: var(--text-primary);">LANDS</span>
-        </div>
-      </div>
-
-      <!-- Asymmetric grid -->
+  <!-- ══════════════════════════════════════════════════════
+       OVERVIEW + KEY FACTS
+       ══════════════════════════════════════════════════════ -->
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
-        <!-- Lore text — wider column -->
-        <div class="reveal-left lg:col-span-7">
-          <div class="arabesque p-6 lg:p-0" style="border: none;">
-            <p class="font-body text-lg lg:text-xl" style="color: var(--text-secondary); line-height: 1.7;">
-              The Khinasi lands bask in the warmth of the southern sun — a realm of golden deserts, bustling bazaars, and cities of breathtaking beauty. Unlike the feudal Anuireans, the Khinasi people believe that nobility is earned through wisdom, trade, and magical mastery rather than inherited through blood alone.
-            </p>
-            <p class="font-body text-lg lg:text-xl mt-6" style="color: var(--text-secondary); line-height: 1.7;">
-              Here, a clever merchant can rise higher than a prince, and a skilled wizard commands more respect than a general. The Khinasi guard their libraries as fiercely as other nations guard their castles, treating ancient texts as sacred trust.
-            </p>
-          </div>
+        <div class="lg:col-span-8 reveal-left">
+          <span class="typo-label block mb-6" style="color: var(--accent);">
+            <span style="color: var(--accent);">&#9632;</span>&ensp;Overview
+          </span>
+          <h2 class="typo-section-head mb-8" style="color: var(--text-primary);">
+            The <span class="word-accent">Land</span>
+          </h2>
+          <div class="space-y-6 font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;" data-sp-slot="intro"></div>
         </div>
-
-        <!-- Facts — narrower column -->
-        <div class="reveal-right lg:col-span-5">
-          <div style="background: var(--bg-card); border: 1px solid var(--border); padding: 2rem;">
-            <!-- Corner ornament -->
-            <div class="relative">
-              <div class="absolute -top-2 -left-2 w-8 h-8 border-t border-l" style="border-color: var(--accent); opacity: 0.4;"></div>
-              <div class="absolute -bottom-2 -right-2 w-8 h-8 border-b border-r" style="border-color: var(--accent); opacity: 0.4;"></div>
-
-              <h3 class="font-impact text-lg tracking-[0.2em] uppercase mb-6" style="color: var(--accent);">Region Facts</h3>
-
-              <div class="fact-item">
-                <span class="typo-label" style="color: var(--text-muted);">Government</span>
-                <p class="font-body text-base mt-1" style="color: var(--text-primary);">Merchant Princes & Councils</p>
-              </div>
-
-              <div class="fact-item">
-                <span class="typo-label" style="color: var(--text-muted);">Religion</span>
-                <p class="font-body text-base mt-1" style="color: var(--text-primary);">Avani (Sun & Reason)</p>
-              </div>
-
-              <div class="fact-item">
-                <span class="typo-label" style="color: var(--text-muted);">Landscape</span>
-                <p class="font-body text-base mt-1" style="color: var(--text-primary);">Deserts, oases, coastal cities, ancient ruins</p>
-              </div>
-
-              <div class="fact-item">
-                <span class="typo-label" style="color: var(--text-muted);">Culture</span>
-                <p class="font-body text-base mt-1" style="color: var(--text-primary);">Arabian/Mediterranean-inspired, scholarship, trade</p>
-              </div>
-            </div>
+        <div class="lg:col-span-4 reveal-right" data-sp-hide-empty="glance">
+          <div class="p-8 relative overflow-hidden" style="background: var(--bg-card); border: 1px solid var(--border);">
+            <div class="absolute top-0 right-0 w-32 h-32 rounded-full" style="background: radial-gradient(circle, var(--forest-glow), transparent); filter: blur(40px);"></div>
+            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8 relative" style="color: var(--gold);">
+              Key Facts
+            </h3>
+            <div class="space-y-5 relative" data-sp-slot="glance"></div>
+            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--forest), var(--gold));"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <div data-sp-hide-empty="domains">
+  <!-- Blood drip divider -->
+  <div class="py-10" style="background: var(--bg-primary);">
+    <div class="divider-blood"></div>
+  </div>
 
   <!-- ══════════════════════════════════════════════════════
        NOTABLE DOMAINS
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain overflow-hidden" style="background: var(--bg-primary);">
-    <div class="divider-blood"></div>
-
-    <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-24 lg:py-40">
-      <!-- Section header -->
-      <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16 lg:mb-24">
-        <div>
-          <span class="typo-label" style="color: var(--accent);">&#9608; 02</span>
-          <div class="mt-4 typo-section-head text-stack">
-            <span style="color: var(--text-primary);">NOTABLE</span>
-            <span style="color: var(--text-primary);"><span class="word-accent">DOMAINS</span></span>
-          </div>
-        </div>
-        <p class="mt-6 lg:mt-0 max-w-md font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;">
-          The great city-states and kingdoms of the Khinasi, each a jewel in the desert crown.
-        </p>
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="reveal mb-14">
+        <span class="typo-label block mb-6" style="color: var(--gold);">
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Powers of the Land
+        </span>
+        <h2 class="typo-section-head" style="color: var(--text-primary);">
+          Notable <span class="word-accent">Domains</span>
+        </h2>
       </div>
 
-      <!-- Domain Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Khourane -->
-        <div class="reveal domain-card p-8 lg:p-10 md:col-span-2 lg:col-span-2">
-          <span class="domain-index">01</span>
-          <div class="relative z-10">
-            <span class="typo-label" style="color: var(--accent);">The Jewel of the South</span>
-            <h3 class="font-impact text-4xl lg:text-5xl mt-3 mb-4" style="color: var(--text-primary); line-height: 0.9;">KHOURANE</h3>
-            <p class="font-body text-lg max-w-xl" style="color: var(--text-secondary); line-height: 1.7;">
-              The jewel of the south. A wealthy trading state where the merchant council holds as much power as the emir.
-            </p>
-          </div>
-          <!-- Decorative corner -->
-          <div class="absolute bottom-4 right-4 w-20 h-20 border-b border-r" style="border-color: var(--accent); opacity: 0.1;"></div>
-        </div>
-
-        <!-- Ariya -->
-        <div class="reveal rd1 domain-card p-8 lg:p-10">
-          <span class="domain-index">02</span>
-          <div class="relative z-10">
-            <span class="typo-label" style="color: var(--accent);">The Vast Desert</span>
-            <h3 class="font-impact text-3xl lg:text-4xl mt-3 mb-4" style="color: var(--text-primary); line-height: 0.9;">ARIYA</h3>
-            <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-              A vast desert realm where Bedouin-like nomads roam and ancient secrets lie buried beneath the sands.
-            </p>
-          </div>
-        </div>
-
-        <!-- Mairada -->
-        <div class="reveal rd2 domain-card p-8 lg:p-10">
-          <span class="domain-index">03</span>
-          <div class="relative z-10">
-            <span class="typo-label" style="color: var(--accent);">The Academy</span>
-            <h3 class="font-impact text-3xl lg:text-4xl mt-3 mb-4" style="color: var(--text-primary); line-height: 0.9;">MAIRADA</h3>
-            <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-              A coastal city-state renowned for its university of magic — the finest school of sorcery in all Cerilia.
-            </p>
-          </div>
-        </div>
-
-        <!-- Binsada -->
-        <div class="reveal rd3 domain-card p-8 lg:p-10">
-          <span class="domain-index">04</span>
-          <div class="relative z-10">
-            <span class="typo-label" style="color: var(--accent);">The Spiritual Heart</span>
-            <h3 class="font-impact text-3xl lg:text-4xl mt-3 mb-4" style="color: var(--text-primary); line-height: 0.9;">BINSADA</h3>
-            <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-              A spiritual heartland where the temples of Avani hold sway and the sun goddess's light guides all decisions.
-            </p>
-          </div>
-        </div>
-
-        <!-- Sendoure -->
-        <div class="reveal rd4 domain-card p-8 lg:p-10">
-          <span class="domain-index">05</span>
-          <div class="relative z-10">
-            <span class="typo-label" style="color: var(--accent);">The Crossroads</span>
-            <h3 class="font-impact text-3xl lg:text-4xl mt-3 mb-4" style="color: var(--text-primary); line-height: 0.9;">SENDOURE</h3>
-            <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-              A trading crossroads where East meets West, and fortunes are made and lost in a single afternoon.
-            </p>
-          </div>
-        </div>
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" data-sp-slot="domains"></div>
     </div>
   </section>
+  </div>
+
+  <div data-sp-hide-empty="themes">
+  <!-- Blood drip divider -->
+  <div class="py-10" style="background: var(--bg-secondary);">
+    <div class="divider-blood"></div>
+  </div>
 
   <!-- ══════════════════════════════════════════════════════
-       CULTURE & THEMES — Editorial Blocks
+       CULTURE & THEMES
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain overflow-hidden" style="background: var(--bg-secondary);">
-    <div class="divider-blood"></div>
-
-    <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-24 lg:py-40">
-      <!-- Section header -->
-      <div class="reveal mb-16 lg:mb-24">
-        <span class="typo-label" style="color: var(--accent);">&#9608; 03</span>
-        <div class="mt-4 typo-section-head text-stack">
-          <span style="color: var(--text-primary);">CULTURE</span>
-          <span style="color: var(--text-primary);">& <span class="word-accent">THEMES</span></span>
-        </div>
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="reveal mb-14">
+        <span class="typo-label block mb-6" style="color: var(--gold);">
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Defining Themes
+        </span>
+        <h2 class="typo-section-head" style="color: var(--text-primary);">
+          Culture &amp; <span class="word-forest">Themes</span>
+        </h2>
       </div>
 
-      <!-- Editorial blocks -->
-      <div class="space-y-6">
-        <!-- The Merchant Princes -->
-        <div class="reveal culture-card p-8 lg:p-12">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-            <div class="lg:col-span-4">
-              <span class="font-impact text-6xl lg:text-8xl" style="color: var(--accent); opacity: 0.15; line-height: 0.85;">01</span>
-              <h3 class="font-impact text-3xl lg:text-4xl mt-2" style="color: var(--text-primary); line-height: 0.9; letter-spacing: 0.02em;">THE MERCHANT PRINCES</h3>
-            </div>
-            <div class="lg:col-span-8">
-              <p class="font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;">
-                In the Khinasi lands, wealth is the truest measure of power. The merchant princes command vast trading networks that span the desert — their caravans as formidable as any army, their bazaars as treacherous as any battlefield. Political influence flows through gold, not blood. A shrewd trader who controls the spice routes wields more authority than a hereditary lord, and the grand councils of the city-states are dominated by those who have proven their worth through commerce and cunning.
-              </p>
-              <div class="flex flex-wrap gap-3 mt-6">
-                <span class="typo-label px-3 py-1.5" style="color: var(--accent); border: 1px solid var(--accent-dim);">Trade as Power</span>
-                <span class="typo-label px-3 py-1.5" style="color: var(--accent); border: 1px solid var(--accent-dim);">Bazaar Politics</span>
-                <span class="typo-label px-3 py-1.5" style="color: var(--accent); border: 1px solid var(--accent-dim);">Caravans as Armies</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- True Magic -->
-        <div class="reveal rd1 culture-card p-8 lg:p-12">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-            <div class="lg:col-span-4">
-              <span class="font-impact text-6xl lg:text-8xl" style="color: var(--accent); opacity: 0.15; line-height: 0.85;">02</span>
-              <h3 class="font-impact text-3xl lg:text-4xl mt-2" style="color: var(--text-primary); line-height: 0.9; letter-spacing: 0.02em;">TRUE MAGIC</h3>
-            </div>
-            <div class="lg:col-span-8">
-              <p class="font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;">
-                Where other nations fear or distrust arcane power, the Khinasi revere it as the highest of all arts. Wizards here are not hunted outcasts but honored scholars and rulers. The el-Arrasi tradition — named for the wizard-hero who liberated the Basarji from Anuirean rule and gave the Khinasi their name — teaches that true sorcery is a path of discipline, wisdom, and enlightenment. The great universities of magic are the pride of Khinasi civilization, and a wizard's tower is considered a greater treasure than any fortress.
-              </p>
-              <div class="flex flex-wrap gap-3 mt-6">
-                <span class="typo-label px-3 py-1.5" style="color: var(--accent); border: 1px solid var(--accent-dim);">Wizard-Rulers</span>
-                <span class="typo-label px-3 py-1.5" style="color: var(--accent); border: 1px solid var(--accent-dim);">The el-Arrasi Tradition</span>
-                <span class="typo-label px-3 py-1.5" style="color: var(--accent); border: 1px solid var(--accent-dim);">Magic Honored Openly</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Light of Avani -->
-        <div class="reveal rd2 culture-card p-8 lg:p-12">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-            <div class="lg:col-span-4">
-              <span class="font-impact text-6xl lg:text-8xl" style="color: var(--accent); opacity: 0.15; line-height: 0.85;">03</span>
-              <h3 class="font-impact text-3xl lg:text-4xl mt-2" style="color: var(--text-primary); line-height: 0.9; letter-spacing: 0.02em;">LIGHT OF AVANI</h3>
-            </div>
-            <div class="lg:col-span-8">
-              <p class="font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;">
-                Avani, the goddess of the sun, reason, and the written word, is the guiding light of Khinasi civilization. Her temples are not merely places of worship but centers of learning, law, and justice. The Khinasi believe that ignorance is the true enemy — that superstition and darkness can be vanquished through knowledge and illumination. The written word is considered sacred, and literacy is a mark of honor. Under Avani's blazing gaze, the Khinasi have built a culture that prizes reason above fear and scholarship above blind faith.
-              </p>
-              <div class="flex flex-wrap gap-3 mt-6">
-                <span class="typo-label px-3 py-1.5" style="color: var(--accent); border: 1px solid var(--accent-dim);">Sun Worship</span>
-                <span class="typo-label px-3 py-1.5" style="color: var(--accent); border: 1px solid var(--accent-dim);">Reason Over Superstition</span>
-                <span class="typo-label px-3 py-1.5" style="color: var(--accent); border: 1px solid var(--accent-dim);">The Written Word</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8" data-sp-slot="themes"></div>
     </div>
   </section>
+  </div>
+
+  <!-- Blood drip divider -->
+  <div class="py-10" style="background: var(--bg-primary);">
+    <div class="divider-blood"></div>
+  </div>
 
   <!-- ══════════════════════════════════════════════════════
-       OTHER REGIONS
+       OTHER REGIONS (static navigation, stays when the wiki fails)
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain overflow-hidden" style="background: var(--bg-primary);">
-    <div class="divider-blood"></div>
-
-    <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-24 lg:py-40">
-      <!-- Section header -->
-      <div class="reveal mb-16 lg:mb-24">
-        <span class="typo-label" style="color: var(--accent);">&#9608; 04</span>
-        <div class="mt-4 typo-section-head text-stack">
-          <span style="color: var(--text-primary);">OTHER</span>
-          <span style="color: var(--text-primary);"><span class="word-accent">REGIONS</span></span>
-        </div>
+  <section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="reveal mb-12">
+        <span class="typo-label block mb-6" style="color: var(--gold);">
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Explore Cerilia
+        </span>
+        <h2 class="typo-section-head" style="color: var(--text-primary);">
+          Other <span class="word-gold">Regions</span>
+        </h2>
       </div>
 
-      <!-- Region Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-        <!-- Anuire -->
-        <a href="anuire.html" class="reveal region-card h-[300px] lg:h-[350px]" style="border: 1px solid var(--border); display: block;">
-          <img src="../brand_assets/anuire%20800x600.png" alt="Anuire" class="absolute inset-0 w-full h-full object-cover">
-          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 50%, transparent 80%);"></div>
-          <div class="absolute inset-0" style="background: rgba(139,26,26,0.08); mix-blend-mode: multiply;"></div>
-          <div class="absolute bottom-0 left-0 p-8 z-10">
-            <span class="typo-label" style="color: var(--gold);">The Heartlands</span>
-            <h3 class="font-impact text-4xl lg:text-5xl mt-2" style="color: #fff; line-height: 0.9; text-shadow: 0 4px 20px rgba(0,0,0,0.8);">ANUIRE</h3>
-            <p class="mt-3 font-body text-sm" style="color: rgba(255,255,255,0.6); line-height: 1.6;">
-              The shattered empire. Feudal lords battle for the Iron Throne.
-            </p>
-          </div>
-          <div class="absolute top-4 right-4 w-12 h-12 border-t border-r" style="border-color: var(--gold); opacity: 0.2;"></div>
-        </a>
-
-        <!-- Rjurik -->
-        <a href="rjurik.html" class="reveal rd1 region-card h-[300px] lg:h-[350px]" style="border: 1px solid var(--border); display: block;">
-          <img src="../brand_assets/rjurik%20800x600.png" alt="Rjurik Highlands" class="absolute inset-0 w-full h-full object-cover">
-          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 50%, transparent 80%);"></div>
-          <div class="absolute inset-0" style="background: rgba(34,80,34,0.08); mix-blend-mode: multiply;"></div>
-          <div class="absolute bottom-0 left-0 p-8 z-10">
-            <span class="typo-label" style="color: var(--gold);">The Wild North</span>
-            <h3 class="font-impact text-4xl lg:text-5xl mt-2" style="color: #fff; line-height: 0.9; text-shadow: 0 4px 20px rgba(0,0,0,0.8);">RJURIK</h3>
-            <p class="mt-3 font-body text-sm" style="color: rgba(255,255,255,0.6); line-height: 1.6;">
-              Norse-inspired druids and jarls in untamed highlands.
-            </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <a href="../regions/anuire.html" class="domain-card block overflow-hidden" style="text-decoration: none;">
+          <img src="../brand_assets/anuire%20800x600.png" alt="Anuire" class="w-full h-28 object-cover" style="opacity: 0.7; mix-blend-mode: luminosity;" loading="lazy">
+          <div class="p-5">
+            <span class="typo-label block mb-1" style="color: var(--gold); font-size: 0.6rem;">The Heartlands</span>
+            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Anuire</h3>
           </div>
         </a>
-
-        <!-- Brechtur -->
-        <a href="brechtur.html" class="reveal rd2 region-card h-[300px] lg:h-[350px]" style="border: 1px solid var(--border); display: block;">
-          <img src="../brand_assets/brechtur%20800x600.png" alt="Brechtur" class="absolute inset-0 w-full h-full object-cover">
-          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 50%, transparent 80%);"></div>
-          <div class="absolute inset-0" style="background: rgba(40,60,80,0.08); mix-blend-mode: multiply;"></div>
-          <div class="absolute bottom-0 left-0 p-8 z-10">
-            <span class="typo-label" style="color: var(--gold);">The Trading Coast</span>
-            <h3 class="font-impact text-4xl lg:text-5xl mt-2" style="color: #fff; line-height: 0.9; text-shadow: 0 4px 20px rgba(0,0,0,0.8);">BRECHTUR</h3>
-            <p class="mt-3 font-body text-sm" style="color: rgba(255,255,255,0.6); line-height: 1.6;">
-              Gothic harbours and mercantile guilds in dark waters.
-            </p>
+        <a href="../regions/rjurik.html" class="domain-card block overflow-hidden" style="text-decoration: none;">
+          <img src="../brand_assets/rjurik%20800x600.png" alt="Rjurik Highlands" class="w-full h-28 object-cover" style="opacity: 0.7; mix-blend-mode: luminosity;" loading="lazy">
+          <div class="p-5">
+            <span class="typo-label block mb-1" style="color: var(--gold); font-size: 0.6rem;">The Wild North</span>
+            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Rjurik Highlands</h3>
           </div>
         </a>
-
-        <!-- Vosgaard -->
-        <a href="vosgaard.html" class="reveal rd3 region-card h-[300px] lg:h-[350px]" style="border: 1px solid var(--border); display: block;">
-          <img src="../brand_assets/vosgaard%20800x600.png" alt="Vosgaard" class="absolute inset-0 w-full h-full object-cover">
-          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 50%, transparent 80%);"></div>
-          <div class="absolute inset-0" style="background: rgba(60,30,30,0.08); mix-blend-mode: multiply;"></div>
-          <div class="absolute bottom-0 left-0 p-8 z-10">
-            <span class="typo-label" style="color: var(--crimson);">The Frozen Waste</span>
-            <h3 class="font-impact text-4xl lg:text-5xl mt-2" style="color: #fff; line-height: 0.9; text-shadow: 0 4px 20px rgba(0,0,0,0.8);">VOSGAARD</h3>
-            <p class="mt-3 font-body text-sm" style="color: rgba(255,255,255,0.6); line-height: 1.6;">
-              Brutal warlords and blood-soaked tundra.
-            </p>
+        <a href="../regions/brechtur.html" class="domain-card block overflow-hidden" style="text-decoration: none;">
+          <img src="../brand_assets/brechtur%20800x600.png" alt="Brechtur" class="w-full h-28 object-cover" style="opacity: 0.7; mix-blend-mode: luminosity;" loading="lazy">
+          <div class="p-5">
+            <span class="typo-label block mb-1" style="color: var(--gold); font-size: 0.6rem;">The Trading Coast</span>
+            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Brechtur</h3>
           </div>
         </a>
-
-        <!-- Shadow World — wide -->
-        <a href="shadow-world.html" class="reveal rd4 region-card md:col-span-2 h-[300px] lg:h-[350px]" style="border: 1px solid var(--border); display: block;">
-          <img src="../brand_assets/shadowworld%20800x600.png" alt="The Shadow World" class="absolute inset-0 w-full h-full object-cover" style="object-position: center 40%;">
-          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 80%);"></div>
-          <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, transparent 50%);"></div>
-          <div class="absolute inset-0 grain" style="--grain-opacity: 0.08;"></div>
-          <div class="absolute bottom-0 left-0 p-8 lg:p-12 z-10 max-w-lg">
-            <span class="typo-label" style="color: var(--crimson);">&#9608; Beyond the Veil</span>
-            <h3 class="font-impact text-4xl lg:text-6xl mt-2" style="color: #fff; line-height: 0.9; text-shadow: 0 4px 30px rgba(0,0,0,0.9);">
-              THE SHADOW<br>WORLD
-            </h3>
-            <p class="mt-3 font-body text-sm" style="color: rgba(255,255,255,0.6); line-height: 1.6;">
-              A dark mirror of Cerilia where the dead do not rest.
-            </p>
+        <a href="../regions/vosgaard.html" class="domain-card block overflow-hidden" style="text-decoration: none;">
+          <img src="../brand_assets/vosgaard%20800x600.png" alt="Vosgaard" class="w-full h-28 object-cover" style="opacity: 0.7; mix-blend-mode: luminosity;" loading="lazy">
+          <div class="p-5">
+            <span class="typo-label block mb-1" style="color: var(--gold); font-size: 0.6rem;">The Frozen Waste</span>
+            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Vosgaard</h3>
+          </div>
+        </a>
+        <a href="../regions/shadow-world.html" class="domain-card block overflow-hidden" style="text-decoration: none;">
+          <img src="../brand_assets/shadowworld%20800x600.png" alt="Shadow World" class="w-full h-28 object-cover" style="opacity: 0.7; mix-blend-mode: luminosity;" loading="lazy">
+          <div class="p-5">
+            <span class="typo-label block mb-1" style="color: var(--gold); font-size: 0.6rem;">Beyond the Veil</span>
+            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Shadow World</h3>
           </div>
         </a>
       </div>
     </div>
   </section>
-
   <!-- ══════════════════════════════════════════════════════
        FOOTER
        ══════════════════════════════════════════════════════ -->
@@ -1054,33 +909,33 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
         <!-- Brand -->
         <div class="md:col-span-2">
-          <a href="../index.html">
-            <img src="../brand_assets/BRlogo.gif" alt="Birthright" class="h-10 mb-4" style="filter: var(--logo-filter);">
-          </a>
+          <img src="../brand_assets/BRlogo.gif" alt="Birthright" class="h-10 mb-4" style="filter: var(--logo-filter);">
           <p class="font-body text-base max-w-sm" style="color: var(--text-muted); line-height: 1.65;">
             The official fan community for the Birthright campaign setting,
             recognized by Wizards of the Coast. Keeping the blood alive since 1996.
           </p>
           <div class="flex gap-4 mt-6">
-            <a href="https://discord.gg/birthright" class="w-9 h-9 flex items-center justify-center transition-colors hover:border-[var(--accent)]" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Discord">
+            <a href="https://discord.gg/birthright" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Discord">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
             </a>
-            <a href="../wiki.html" class="w-9 h-9 flex items-center justify-center transition-colors hover:border-[var(--accent)]" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Wiki">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+            <a href="/forum" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Forum">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+            </a>
+            <a href="../wiki.html?title=Khinasi" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Wiki">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
             </a>
           </div>
         </div>
 
-        <!-- Regions -->
+        <!-- Navigate -->
         <div>
-          <h4 class="font-impact text-base tracking-widest uppercase mb-6" style="color: var(--text-primary);">Regions</h4>
+          <h4 class="font-impact text-base tracking-widest uppercase mb-6" style="color: var(--text-primary);">Navigate</h4>
           <div class="flex flex-col gap-3">
-            <a href="anuire.html" class="font-body text-base hover:text-[var(--accent)] transition-colors" style="color: var(--text-muted);">Anuire</a>
-            <a href="rjurik.html" class="font-body text-base hover:text-[var(--accent)] transition-colors" style="color: var(--text-muted);">Rjurik</a>
-            <a href="khinasi.html" class="font-body text-base hover:text-[var(--accent)] transition-colors" style="color: var(--accent);">Khinasi</a>
-            <a href="brechtur.html" class="font-body text-base hover:text-[var(--accent)] transition-colors" style="color: var(--text-muted);">Brechtur</a>
-            <a href="vosgaard.html" class="font-body text-base hover:text-[var(--accent)] transition-colors" style="color: var(--text-muted);">Vosgaard</a>
-            <a href="shadow-world.html" class="font-body text-base hover:text-[var(--accent)] transition-colors" style="color: var(--text-muted);">Shadow World</a>
+            <a href="../index.html" class="font-body text-base hover:text-[var(--gold)] transition-colors" style="color: var(--text-muted);">Home</a>
+            <a href="../regions/khinasi.html" class="font-body text-base hover:text-[var(--gold)] transition-colors" style="color: var(--text-muted);">Khinasi</a>
+            <a href="../bloodlines.html" class="font-body text-base hover:text-[var(--gold)] transition-colors" style="color: var(--text-muted);">Bloodlines</a>
+            <a href="../tour.html" class="font-body text-base hover:text-[var(--gold)] transition-colors" style="color: var(--text-muted);">Tour</a>
+            <a href="../wiki.html?title=Khinasi" class="font-body text-base hover:text-[var(--gold)] transition-colors" style="color: var(--text-muted);">Wiki</a>
           </div>
         </div>
 
@@ -1088,9 +943,9 @@
         <div>
           <h4 class="font-impact text-base tracking-widest uppercase mb-6" style="color: var(--text-primary);">Community</h4>
           <div class="flex flex-col gap-3">
-            <a href="https://discord.gg/birthright" class="font-body text-base hover:text-[var(--accent)] transition-colors" style="color: var(--text-muted);">Discord</a>
-            <a href="../wiki.html" class="font-body text-base hover:text-[var(--accent)] transition-colors" style="color: var(--text-muted);">Wiki</a>
-            <a href="../index.html" class="font-body text-base hover:text-[var(--accent)] transition-colors" style="color: var(--text-muted);">Home</a>
+            <a href="/forum" class="font-body text-base hover:text-[var(--gold)] transition-colors" style="color: var(--text-muted);">Forum</a>
+            <a href="https://discord.gg/birthright" class="font-body text-base hover:text-[var(--gold)] transition-colors" style="color: var(--text-muted);">Discord</a>
+            <a href="../wiki.html?title=Khinasi" class="font-body text-base hover:text-[var(--gold)] transition-colors" style="color: var(--text-muted);">Wiki</a>
           </div>
         </div>
       </div>
@@ -1098,7 +953,7 @@
       <!-- Bottom bar -->
       <div class="mt-16 pt-8 flex flex-col md:flex-row items-center justify-between gap-4" style="border-top: 1px solid var(--border);">
         <p class="font-body text-sm" style="color: var(--text-muted);">
-          &copy; Birthright.net community. Birthright, D&amp;D, and Wizards of the Coast are trademarks of Hasbro, Inc.
+          &copy; Birthright.net community. Birthright, D&D, and Wizards of the Coast are trademarks of Hasbro, Inc.
         </p>
         <p class="font-impact text-xs tracking-[0.2em] uppercase" style="color: var(--text-muted);">
           The blood endures
@@ -1193,38 +1048,39 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
     reveals.forEach(el => revealObs.observe(el));
 
-    // === PARTICLES (golden sand/ember) ===
-    const particleContainer = document.getElementById('particles');
-    function spawnParticle() {
-      const p = document.createElement('div');
-      const size = Math.random() * 3 + 1;
-      const x = Math.random() * 100;
-      const dur = Math.random() * 8 + 6;
-      p.style.cssText = `
-        position: absolute; bottom: 0; left: ${x}%;
-        width: ${size}px; height: ${size}px; border-radius: 50%;
-        background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
-        animation: float-particle ${dur}s linear;
-        pointer-events: none;
-      `;
-      particleContainer.appendChild(p);
-      setTimeout(() => p.remove(), dur * 1000);
-    }
-    setInterval(spawnParticle, 400);
-
-    // === BLOOD DRIP DIVIDERS ===
+    // === BLOOD DRIP DIVIDERS — restart on scroll ===
     const drips = document.querySelectorAll('.divider-blood');
     const dripObs = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
           e.target.style.animation = 'none';
-          e.target.offsetHeight;
+          e.target.offsetHeight; // reflow
           e.target.style.animation = 'blood-drip 2s ease-out forwards';
         }
       });
     }, { threshold: 0.5 });
     drips.forEach(el => dripObs.observe(el));
+
+    // === PROVINCE BAR ANIMATION ===
+    const bars = document.querySelectorAll('.province-bar-fill');
+    const barObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const target = e.target;
+          const finalWidth = target.style.width;
+          target.style.width = '0%';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              target.style.width = finalWidth;
+            });
+          });
+          barObs.unobserve(target);
+        }
+      });
+    }, { threshold: 0.3 });
+    bars.forEach(el => barObs.observe(el));
   </script>
 
+  <script src="/site-page.js?v=6" defer></script>
 </body>
 </html>

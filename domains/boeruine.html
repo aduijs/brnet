@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BOERUINE — The Archduke's Domain | Birthright.net</title>
-  <meta name="description" content="Boeruine, the second most powerful domain in Anuire. Archduke Aeric Boeruine commands the finest professional army on the continent and presses his claim to the Iron Throne through might.">
-  <meta property="og:title" content="Boeruine — Iron Will and Military Might">
-  <meta property="og:description" content="Where Prince Avan relies on diplomacy, the Archduke believes in the old ways — the Iron Throne belongs to whoever has the strength to take it.">
+  <title>BOERUINE — The western claim to an empty throne | Birthright.net</title>
+  <meta name="description" content="The archduchy of the Western Coast, forest, iron and knights, at war in all but name with Avanil.">
+  <meta property="og:title" content="Boeruine — The western claim to an empty throne">
+  <meta property="og:description" content="The archduchy of the Western Coast, forest, iron and knights, at war in all but name with Avanil.">
   <meta property="og:image" content="../brand_assets/anuire%20800x600.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="showcase-title" content="Boeruine">
+  <meta name="showcase-type" content="domain">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +69,10 @@
       --overlay-heavy: rgba(6, 6, 6, 0.92);
       --overlay-medium: rgba(6, 6, 6, 0.7);
       --hero-text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+      /* Forest accent (domain look of the Tuornen pilot) */
+      --forest: #2d6b3f;
+      --forest-dim: rgba(45, 107, 63, 0.15);
+      --forest-glow: rgba(45, 107, 63, 0.25);
     }
 
     [data-theme="light"] {
@@ -96,14 +102,15 @@
       --hero-text-shadow: 0 2px 15px rgba(245,245,243,0.5);
       --accent: #8b1a1a;
       --accent-dim: rgba(139, 26, 26, 0.12);
+      --forest: #1e5430;
+      --forest-dim: rgba(30, 84, 48, 0.12);
+      --forest-glow: rgba(30, 84, 48, 0.18);
     }
 
     /* ═══════════════════════════════════════════
        BASE
        ═══════════════════════════════════════════ */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -118,13 +125,13 @@
     *:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
     ::selection {
-      background: var(--crimson);
+      background: var(--accent);
       color: #fff;
     }
 
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg-primary); }
-    ::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
 
     /* ═══════════════════════════════════════════
        GRAIN TEXTURE
@@ -136,7 +143,7 @@
     }
 
     /* ═══════════════════════════════════════════
-       AGGRESSIVE TYPOGRAPHY SYSTEM
+       AGGRESSIVE TYPOGRAPHY
        ═══════════════════════════════════════════ */
     .typo-mega {
       font-family: 'Bebas Neue', sans-serif;
@@ -185,13 +192,10 @@
       color: var(--gold);
     }
 
-    .text-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .text-stack > * {
-      line-height: 0.88;
+    .word-forest {
+      display: inline-block;
+      color: var(--forest);
+      text-shadow: 0 0 40px var(--forest-dim);
     }
 
     /* ═══════════════════════════════════════════
@@ -217,6 +221,12 @@
     @keyframes pulse-glow {
       0%, 100% { opacity: 0.4; }
       50% { opacity: 0.8; }
+    }
+    @keyframes leafDrift {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
     }
 
     .anim-fade-up { opacity: 0; animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -276,7 +286,7 @@
     .nav-link:hover { color: var(--gold); }
     .nav-link::after {
       content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 2px;
-      background: var(--crimson); transition: width 0.3s, left 0.3s;
+      background: var(--accent); transition: width 0.3s, left 0.3s;
     }
     .nav-link:hover::after { width: 100%; left: 0; }
 
@@ -313,7 +323,7 @@
        ═══════════════════════════════════════════ */
     .hero-scanline {
       position: absolute; top: 0; left: 0; width: 200px; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      background: linear-gradient(90deg, transparent, var(--forest), transparent);
       opacity: 0.3;
       animation: horizontalScan 8s linear infinite;
     }
@@ -372,41 +382,65 @@
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s, background var(--transition-theme);
     }
     .npc-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--crimson);
-      box-shadow: 0 0 40px var(--crimson-dim), var(--card-hover-shadow);
+      transform: translateY(-3px);
+      border-color: var(--forest);
+      box-shadow: 0 0 40px var(--forest-dim), var(--card-hover-shadow);
     }
     .npc-card::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--crimson), var(--gold));
-      opacity: 0.6;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--forest), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
     }
     .npc-card:hover::before { opacity: 1; }
 
     .stat-block {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      transition: background var(--transition-theme), border-color 0.3s;
-    }
-    .stat-block:hover {
-      border-color: var(--border-hover);
+      transition: background var(--transition-theme), border-color var(--transition-theme);
     }
 
-    .fact-item {
-      padding: 1.25rem 0;
+    .province-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
       border-bottom: 1px solid var(--border);
     }
-    .fact-item:last-child { border-bottom: none; }
+    .province-row:last-child { border-bottom: none; }
 
-    .holding-bar {
-      height: 3px;
-      background: linear-gradient(90deg, var(--crimson), transparent);
-      margin-top: 0.5rem;
-      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    .province-bar {
+      height: 4px;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
     }
+    .province-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Related domain links */
+    .related-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+    }
+    .related-link:hover {
+      transform: translateX(6px);
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-dim);
+    }
+    .related-link:active { transform: translateX(2px); }
 
     /* ═══════════════════════════════════════════
        DIVIDERS
@@ -433,7 +467,7 @@
     .btn-primary {
       display: inline-flex; align-items: center; gap: 0.75rem;
       padding: 1rem 2.5rem;
-      background: var(--crimson);
+      background: var(--accent);
       color: #fff;
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.1rem;
@@ -447,7 +481,7 @@
     .btn-primary:hover {
       background: var(--crimson-bright);
       transform: scale(1.03);
-      box-shadow: 0 0 50px var(--crimson-dim), 0 10px 40px rgba(0,0,0,0.3);
+      box-shadow: 0 0 50px var(--accent-dim), 0 10px 40px rgba(0,0,0,0.3);
     }
     .btn-primary:active { transform: scale(0.97); }
 
@@ -471,6 +505,15 @@
       transform: scale(1.03);
     }
     .btn-ghost:active { transform: scale(0.97); }
+
+    /* ═══════════════════════════════════════════
+       FACT ITEM
+       ═══════════════════════════════════════════ */
+    .fact-item {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .fact-item:last-child { border-bottom: none; }
 
     /* ═══════════════════════════════════════════
        SECTION TRANSITIONS
@@ -570,13 +613,13 @@
 #wiki-article ul, #wiki-article ol { color: var(--text-secondary); }
 #wiki-article hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 /* === BIRTHRIGHT APEX PATCH END === */
+    /* Edit / History / Log-in links: site-page.js shows the right ones after the login check */
+    [data-sp-edit][hidden], [data-sp-history][hidden], [data-sp-login][hidden] { display: none !important; }
 </style>
+
 </head>
 
 <body>
-
-  <!-- Skip Link -->
-  <a href="#main-content" class="sr-only" style="position:absolute;top:0;left:0;background:var(--crimson);color:#fff;padding:0.5rem 1rem;z-index:9999;">Skip to content</a>
 
   <!-- ══════════════════════════════════════════════════════
        NAV
@@ -604,7 +647,7 @@
       <div class="hidden lg:flex items-center gap-5">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode"></button>
         <a href="https://discord.gg/birthright" class="btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
           Join Discord
         </a>
       </div>
@@ -613,7 +656,7 @@
       <div class="flex lg:hidden items-center gap-3">
         <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle theme"></button>
         <button id="menuBtn" class="relative z-50 w-10 h-10 flex items-center justify-center" style="color: var(--text-primary);" aria-label="Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
         </button>
       </div>
     </div>
@@ -631,20 +674,22 @@
       <a href="../index.html#community" class="mobile-link py-4 font-impact text-lg tracking-[0.15em] uppercase border-b" style="color: var(--text-secondary); border-color: var(--border);">Community</a>
 
       <a href="https://discord.gg/birthright" class="mt-8 btn-primary justify-center" style="font-size: 0.9rem;">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
         Join Discord
       </a>
     </div>
   </nav>
 
   <!-- ══════════════════════════════════════════════════════
-       HERO — 60vh CINEMATIC TITLE
+       HERO — BOERUINE TITLE CARD
        ══════════════════════════════════════════════════════ -->
-  <section class="relative flex flex-col items-start justify-end grain overflow-hidden" style="min-height: 60vh; background: var(--bg-primary);">
+  <section class="relative flex flex-col items-center justify-end grain overflow-hidden" style="min-height: 60vh; background: var(--bg-primary);">
     <!-- BG Image -->
     <div class="absolute inset-0">
-      <img src="../brand_assets/anuire%20800x600.png" data-fallback="../brand_assets/anuire%20800x600.png" alt="The fortified strongholds of Boeruine" class="w-full h-full object-cover" style="opacity: 0.5; mix-blend-mode: luminosity;">
-      <div class="absolute inset-0" style="background: var(--accent); mix-blend-mode: multiply; opacity: 0.2;"></div>
+      <img src="../brand_assets/anuire%20800x600.png" alt="The fortified strongholds of Boeruine" class="w-full h-full object-cover" style="opacity: 0.5; mix-blend-mode: luminosity;">
+      <!-- Forest color treatment -->
+      <div class="absolute inset-0" style="background: var(--forest); mix-blend-mode: multiply; opacity: 0.2;"></div>
+      <div class="absolute inset-0" style="background: var(--accent); mix-blend-mode: multiply; opacity: 0.08;"></div>
     </div>
     <!-- Gradient overlays -->
     <div class="absolute inset-0" style="background: linear-gradient(to top, var(--bg-primary) 0%, transparent 50%);"></div>
@@ -652,126 +697,138 @@
     <div class="absolute inset-0" style="background: radial-gradient(ellipse at center 40%, transparent 30%, var(--bg-primary) 80%);"></div>
 
     <!-- Scanline -->
-    <div class="absolute inset-0 z-[2] pointer-events-none" style="background: radial-gradient(ellipse at 60% 40%, rgba(60,80,120,0.25), transparent 50%), linear-gradient(160deg, rgba(120,20,20,0.1), transparent);"></div>
+    <div class="absolute inset-0 z-[2] pointer-events-none" style="background: radial-gradient(ellipse at 30% 70%, var(--hero-glow, rgba(20,80,40,0.25)), transparent 60%), radial-gradient(circle at 70% 30%, rgba(120,140,180,0.1), transparent 40%);"></div>
     <div class="hero-scanline"></div>
 
     <!-- Content -->
-    <div id="main-content" class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12 pb-16 lg:pb-24 w-full">
+    <div class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12 pt-28 lg:pt-32 pb-16 lg:pb-24 w-full">
       <!-- Breadcrumb -->
-      <nav class="anim-fade-up anim-d1 mb-6" aria-label="Breadcrumb">
-        <ol class="flex items-center gap-2 typo-label" style="color: var(--text-muted);">
-          <li><a href="../regions/anuire.html" class="hover:text-[var(--gold)] transition-colors" style="color: var(--gold);">Anuire</a></li>
-          <li aria-hidden="true" style="color: var(--accent);">&#x2192;</li>
-          <li style="color: var(--text-secondary);">Boeruine</li>
-        </ol>
-      </nav>
+      <div class="anim-fade-up anim-d1 mb-6">
+        <nav class="flex items-center gap-2 typo-label" style="color: var(--text-muted); font-size: 0.7rem;" aria-label="Breadcrumb">
+          <a href="../regions/anuire.html" class="transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted);">Anuire</a>
+          <span style="color: var(--accent);">&#9656;</span>
+          <span style="color: var(--accent);">Boeruine</span>
+        </nav>
+      </div>
 
       <!-- Main title -->
       <h1 class="typo-mega anim-fade-up anim-d2" style="text-shadow: var(--hero-text-shadow);">
         <span class="word-accent" style="transform: rotate(-2deg) scale(1.02);">Boeruine</span>
       </h1>
 
-      <!-- Subtitle -->
-      <p class="anim-fade-up anim-d3 font-display text-base lg:text-lg tracking-[0.1em] uppercase mt-6" style="color: var(--gold);">
-        The Archduke's Domain &mdash; Iron Will and Military Might
+      <!-- Subtitle (text from wiki page Showcase:Boeruine via /site-page.js) -->
+      <p class="anim-fade-up anim-d3 font-body text-lg lg:text-xl max-w-2xl mt-6" style="color: var(--text-secondary); line-height: 1.7;">
+        <span class="font-display font-semibold" style="color: var(--forest);" data-sp-slot="tagline"></span> <span data-sp-slot="subtitle"></span>
       </p>
+      <!-- Shown when the wiki text cannot be loaded (no JS, or API error) -->
+      <p class="font-body text-base max-w-2xl mt-6 p-4" style="color: var(--text-secondary); border: 1px solid var(--border); background: var(--bg-card);" data-sp-status hidden></p>
+      <noscript>
+        <style>[data-sp-section]{display:none !important}</style>
+        <p class="font-body text-base max-w-2xl mt-6 p-4" style="color: var(--text-secondary); border: 1px solid var(--border);">
+          This page loads its text from the wiki. Read it on the wiki: <a href="/wiki/index.php/Showcase:Boeruine" style="color: var(--gold); text-decoration: underline;">Showcase:Boeruine</a>
+        </p>
+      </noscript>
+
+      <!-- CTA -->
+      <div class="anim-fade-up anim-d4 mt-8 flex flex-wrap items-center gap-4">
+        <a href="../wiki.html?title=Boeruine" class="btn-primary">
+          Read on Wiki
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="/wiki/index.php?title=Showcase:Boeruine&amp;action=edit" class="btn-ghost" data-sp-edit hidden>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Z"/></svg>
+          Edit this page
+        </a>
+        <a href="/wiki/index.php?title=Showcase:Boeruine&amp;action=history" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-history hidden>History</a>
+        <a href="/wiki/index.php?title=Special:UserLogin&amp;returnto=brstatic:domains/boeruine.html" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-login hidden>Log in to edit</a>
+        <a href="../regions/anuire.html" class="btn-ghost">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+          Back to Anuire
+        </a>
+      </div>
     </div>
 
     <!-- Scroll indicator -->
-    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 anim-fade-up anim-d5">
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 anim-fade-up anim-d5">
       <span class="typo-label" style="color: var(--text-muted); font-size: 0.7rem;">Scroll</span>
-      <div class="w-px h-8" style="background: linear-gradient(to bottom, var(--accent), transparent);"></div>
+      <div class="w-px h-8" style="background: linear-gradient(to bottom, var(--forest), transparent);"></div>
     </div>
   </section>
 
+  <div data-sp-hide-empty="facts provinces">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
     <div class="divider-blood"></div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       DOMAIN STATS — HORIZONTAL CARD
+       STATS — DOMAIN PROFILE
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
-      <div class="reveal">
-        <span class="typo-label block mb-6" style="color: var(--accent);">
-          <span style="color: var(--accent);">&#9632;</span>&ensp;Domain Profile
-        </span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
 
-        <div class="stat-block p-8 lg:p-10">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+        <!-- Left: Ruler & Key Info (hidden when the wiki has no ruler facts) -->
+        <div class="lg:col-span-5 reveal-left" data-sp-hide-empty="facts">
+          <span class="typo-label block mb-6" style="color: var(--accent);">
+            <span style="color: var(--accent);">&#9632;</span>&ensp;Domain Profile
+          </span>
+          <h2 class="typo-section-head mb-10" style="color: var(--text-primary);">
+            Ruler &amp; <span class="word-forest">Realm</span>
+          </h2>
 
-            <!-- Ruler -->
-            <div>
-              <span class="typo-label block mb-3" style="color: var(--text-muted);">Ruler</span>
-              <h3 class="font-display text-lg font-semibold mb-1" style="color: var(--text-primary);">Archduke Aeric Boeruine</h3>
-              <p class="font-body text-base" style="color: var(--text-secondary);">Male Anuirean, Fighter</p>
-              <div class="mt-3 flex items-center gap-2">
-                <span class="typo-label" style="color: var(--text-muted); font-size: 0.7rem;">Bloodline:</span>
-                <span class="font-display text-sm font-semibold" style="color: var(--gold);">Anduiras, Great, 45</span>
-              </div>
-            </div>
+          <div class="stat-block p-8">
+            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8" style="color: var(--gold);">
+              Ruler
+            </h3>
 
-            <!-- Alignment & Capital -->
-            <div>
-              <div class="mb-6">
-                <span class="typo-label block mb-3" style="color: var(--text-muted);">Alignment</span>
-                <p class="font-display text-base font-semibold" style="color: var(--text-primary);">Lawful Neutral</p>
-                <p class="font-body text-sm italic" style="color: var(--crimson);">(with evil tendencies)</p>
+            <div data-sp-slot="facts"></div>
+
+            <div class="mt-6 flex gap-6">
+              <div>
+                <span class="typo-label block mb-2" style="color: var(--text-muted);">Allies</span>
+                <span class="font-display text-sm font-semibold" style="color: var(--forest);" data-sp-slot="allies"></span>
               </div>
               <div>
-                <span class="typo-label block mb-3" style="color: var(--text-muted);">Capital</span>
-                <p class="font-display text-base font-semibold" style="color: var(--text-primary);">Seasedge</p>
+                <span class="typo-label block mb-2" style="color: var(--text-muted);">Enemies</span>
+                <span class="font-display text-sm font-semibold" style="color: var(--accent);" data-sp-slot="enemies"></span>
               </div>
             </div>
 
-            <!-- Provinces -->
-            <div>
-              <span class="typo-label block mb-3" style="color: var(--text-muted);">Provinces</span>
-              <div class="space-y-2">
-                <div class="flex justify-between items-center">
-                  <span class="font-body text-base" style="color: var(--text-primary);">Boeruine</span>
-                  <span class="font-impact text-sm tracking-wider" style="color: var(--gold);">6/7</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="font-body text-base" style="color: var(--text-primary);">Seasedge</span>
-                  <span class="font-impact text-sm tracking-wider" style="color: var(--gold);">5/7</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="font-body text-base" style="color: var(--text-primary);">Tharfan</span>
-                  <span class="font-impact text-sm tracking-wider" style="color: var(--gold);">3/5</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="font-body text-sm" style="color: var(--text-muted);">+ additional provinces</span>
-                  <span class="font-impact text-sm tracking-wider" style="color: var(--text-muted);">&hellip;</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Allies -->
-            <div>
-              <span class="typo-label block mb-3" style="color: var(--text-muted);">Allies</span>
-              <p class="font-body text-base" style="color: var(--text-secondary);">Military vassals and sworn bannermen loyal to the Archduke's vision of reunification</p>
-            </div>
-
-            <!-- Enemies -->
-            <div>
-              <span class="typo-label block mb-3" style="color: var(--text-muted);">Enemies</span>
-              <div class="flex flex-wrap gap-3">
-                <span class="inline-block px-3 py-1 font-display text-xs font-semibold tracking-wider uppercase" style="background: var(--crimson-dim); color: var(--crimson); border: 1px solid var(--crimson);">Avanil</span>
-                <span class="inline-block px-3 py-1 font-display text-xs font-semibold tracking-wider uppercase" style="background: var(--crimson-dim); color: var(--crimson); border: 1px solid var(--crimson);">Talinie</span>
-              </div>
-            </div>
-
+            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--forest), var(--gold));"></div>
           </div>
+        </div>
 
-          <!-- Accent bar -->
-          <div class="mt-10 h-1 w-24" style="background: linear-gradient(90deg, var(--accent), var(--gold));"></div>
+        <!-- Right: Provinces -->
+        <div class="lg:col-span-7 reveal-right" data-sp-hide-empty="provinces">
+          <div class="stat-block p-8">
+            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8" style="color: var(--gold);">
+              Provinces
+            </h3>
+
+            <div data-sp-slot="provinces"></div>
+
+            <!-- Summary stats -->
+            <div class="mt-8 pt-6 grid grid-cols-3 gap-6" style="border-top: 1px solid var(--border);">
+              <div class="text-center">
+                <span class="font-impact text-3xl tracking-tight" style="color: var(--forest);" data-sp-slot="total-provinces"></span>
+                <span class="typo-label block mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Provinces</span>
+              </div>
+              <div class="text-center">
+                <span class="font-impact text-3xl tracking-tight" style="color: var(--gold);" data-sp-slot="total-source"></span>
+                <span class="typo-label block mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Total Source</span>
+              </div>
+              <div class="text-center">
+                <span class="font-impact text-3xl tracking-tight" style="color: var(--accent);" data-sp-slot="total-level"></span>
+                <span class="typo-label block mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Total Level</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
+  </div>
 
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
@@ -781,57 +838,41 @@
   <!-- ══════════════════════════════════════════════════════
        OVERVIEW
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-primary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+
         <!-- Left: Lore text -->
         <div class="lg:col-span-8 reveal-left">
           <span class="typo-label block mb-6" style="color: var(--accent);">
             <span style="color: var(--accent);">&#9632;</span>&ensp;Overview
           </span>
           <h2 class="typo-section-head mb-8" style="color: var(--text-primary);">
-            Strength <span class="word-accent">Takes</span><br>The Throne
+            Lore &amp; <span class="word-accent">History</span>
           </h2>
-          <div class="space-y-6 font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;">
-            <p>
-              Boeruine is the second most powerful domain in Anuire and the primary rival to Avanil for the Iron Throne. Where Prince Avan relies on diplomacy and alliances, Archduke Aeric Boeruine believes in the old ways &mdash; that the Iron Throne belongs to whoever has the strength to take it and hold it.
-            </p>
-            <p>
-              The Archduke commands the finest professional army in Anuire, trained in the harsh northern campaigns against goblin raiders and humanoid hordes. His soldiers are battle-hardened veterans, not parade-ground soldiers, and their loyalty to the Archduke is absolute. Boeruine's military tradition stretches back centuries, and every noble in the domain is expected to serve in the army before taking up any other duties.
-            </p>
-            <p>
-              Boeruine's claim to the throne rests not on lineage but on might. The Archduke's bloodline is powerful &mdash; one of the strongest in Anuire &mdash; and he has demonstrated time and again that he has the will and the capability to enforce his vision of a reunified empire. His critics call him a warmonger; his supporters call him the only man strong enough to restore order to a fractured continent.
-            </p>
-          </div>
+          <div class="space-y-6 font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;" data-sp-slot="intro"></div>
         </div>
 
-        <!-- Right: Sidebar quote -->
+        <!-- Right: Atmospheric sidebar -->
         <div class="lg:col-span-4 reveal-right">
-          <div class="p-8" style="background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--crimson);">
-            <svg class="w-8 h-8 mb-4" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="color: var(--crimson); opacity: 0.4;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
-            <blockquote class="font-body text-base italic" style="color: var(--text-secondary); line-height: 1.7;">
-              "The Iron Throne was not built for diplomats. It was forged in battle, and it shall be claimed by steel."
-            </blockquote>
-            <p class="mt-4 font-display text-sm font-semibold" style="color: var(--gold);">&mdash; Archduke Aeric Boeruine</p>
+          <div class="p-8 relative overflow-hidden" style="background: var(--bg-card); border: 1px solid var(--border);">
+            <!-- Decorative forest glow -->
+            <div class="absolute top-0 right-0 w-32 h-32 rounded-full" style="background: radial-gradient(circle, var(--forest-glow), transparent); filter: blur(40px);"></div>
 
-            <div class="divider-horizontal my-6"></div>
+            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8 relative" style="color: var(--gold);">
+              At a Glance
+            </h3>
 
-            <div class="space-y-4">
-              <div>
-                <span class="typo-label block mb-1" style="color: var(--text-muted); font-size: 0.7rem;">Military Strength</span>
-                <span class="font-impact text-2xl tracking-wider" style="color: var(--crimson);">Supreme</span>
-              </div>
-              <div>
-                <span class="typo-label block mb-1" style="color: var(--text-muted); font-size: 0.7rem;">Blood Strength</span>
-                <span class="font-impact text-2xl tracking-wider" style="color: var(--gold);">45</span>
-              </div>
-            </div>
+            <div class="space-y-5 relative" data-sp-slot="glance"></div>
+
+            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--forest), var(--gold));"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <div data-sp-hide-empty="figures">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-secondary);">
     <div class="divider-blood"></div>
@@ -840,220 +881,74 @@
   <!-- ══════════════════════════════════════════════════════
        KEY NPCs
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-secondary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
-      <div class="reveal mb-16">
+      <!-- Section header -->
+      <div class="reveal mb-14">
         <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span style="color: var(--accent);">&#9632;</span>&ensp;Key Figures
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Figures of Note
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
-          The <span class="word-accent">Iron</span> Circle
+          Key <span class="word-accent">Characters</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-        <!-- Archduke Aeric Boeruine -->
-        <div class="npc-card p-8 lg:p-10 reveal rd1">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 flex items-center justify-center" style="background: var(--crimson-dim); border: 1px solid var(--crimson);">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--crimson);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-2xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Archduke Aeric Boeruine</h3>
-              <span class="font-display text-xs tracking-wider uppercase" style="color: var(--crimson);">Ruler &middot; Fighter &middot; Blooded Scion</span>
-            </div>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            A towering figure both physically and politically, the Archduke is feared and respected in equal measure. He is blunt, direct, and utterly convinced that only military strength can reunify Anuire. His patience is legendary &mdash; but so is his temper.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--crimson), transparent);"></div>
-        </div>
-
-        <!-- Baron Gavin Tael -->
-        <div class="npc-card p-8 lg:p-10 reveal rd2">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 flex items-center justify-center" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-2xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Baron Gavin Tael</h3>
-              <span class="font-display text-xs tracking-wider uppercase" style="color: var(--gold);">General &middot; Northern Frontier Commander</span>
-            </div>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            The Archduke's most capable general and trusted lieutenant. Tael commands the northern frontier forces and has earned a fearsome reputation fighting goblin armies. His loyalty to Boeruine is absolute, forged through years of shared campaigns.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--gold), transparent);"></div>
-        </div>
-
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-sp-slot="figures"></div>
     </div>
   </section>
+  </div>
 
+  <div data-sp-hide-empty="relations">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
     <div class="divider-blood"></div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       POLITICAL SITUATION
+       POLITICAL LANDSCAPE
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-primary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
-      <div class="reveal mb-16">
-        <span class="typo-label block mb-6" style="color: var(--accent);">
-          <span style="color: var(--accent);">&#9632;</span>&ensp;Political Landscape
+      <!-- Section header -->
+      <div class="reveal mb-14">
+        <span class="typo-label block mb-6" style="color: var(--gold);">
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Threats & Alliances
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
-          War on <span class="word-accent">Every</span> Front
+          Political <span class="word-accent">Landscape</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-        <!-- The Iron Throne Rivalry -->
-        <div class="culture-block reveal rd1">
-          <h3 class="font-impact text-xl tracking-[0.1em] uppercase mb-4" style="color: var(--text-primary);">The Iron Throne Rivalry</h3>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            The eternal struggle with Avanil defines Boeruine's foreign policy. While Prince Avan builds coalitions and courts allies, the Archduke prepares for the day when words will fail and only swords will decide the fate of the continent. Both domains know that open war between them would devastate Anuire &mdash; but neither is willing to yield their claim.
-          </p>
-          <div class="mt-6 flex items-center gap-2">
-            <div class="w-2 h-2" style="background: var(--crimson);"></div>
-            <span class="typo-label" style="color: var(--crimson); font-size: 0.7rem;">Critical Threat</span>
-          </div>
-        </div>
-
-        <!-- Northern Defense -->
-        <div class="culture-block reveal rd2">
-          <h3 class="font-impact text-xl tracking-[0.1em] uppercase mb-4" style="color: var(--text-primary);">Northern Defense</h3>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            Constant warfare against humanoid threats from the Five Peaks keeps Boeruine's army sharp and battle-ready. Goblin raiders, orog war bands, and worse pour down from the mountains in seasonal waves. This perpetual state of conflict has forged the finest soldiers in Anuire &mdash; and gives the Archduke a standing army that no other domain can match.
-          </p>
-          <div class="mt-6 flex items-center gap-2">
-            <div class="w-2 h-2" style="background: var(--gold);"></div>
-            <span class="typo-label" style="color: var(--gold); font-size: 0.7rem;">Ongoing Conflict</span>
-          </div>
-        </div>
-
-        <!-- The Talinie Question -->
-        <div class="culture-block reveal rd3">
-          <h3 class="font-impact text-xl tracking-[0.1em] uppercase mb-4" style="color: var(--text-primary);">The Talinie Question</h3>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            Tensions with the neighboring theocracy of Talinie simmer constantly. The Thane of Talinie views Boeruine's military ambitions with deep suspicion, while the Archduke sees Talinie's religious authority as a challenge to his secular power. An uneasy border peace holds &mdash; for now.
-          </p>
-          <div class="mt-6 flex items-center gap-2">
-            <div class="w-2 h-2" style="background: var(--gold);"></div>
-            <span class="typo-label" style="color: var(--gold); font-size: 0.7rem;">Cold War</span>
-          </div>
-        </div>
-
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-sp-slot="relations"></div>
     </div>
   </section>
+  </div>
 
+  <div data-sp-hide-empty="holdings">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-secondary);">
     <div class="divider-blood"></div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       HOLDINGS & POWER
+       HOLDINGS
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-secondary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
-      <div class="reveal mb-16">
+      <!-- Section header -->
+      <div class="reveal mb-14">
         <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span style="color: var(--accent);">&#9632;</span>&ensp;Domain Power
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Power Structure
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
-          Holdings & <span class="word-accent">Might</span>
+          Holdings & <span class="word-forest">Assets</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        <!-- Law Holdings -->
-        <div class="domain-card p-6 reveal rd1">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-8 h-8 flex items-center justify-center" style="background: var(--crimson-dim);">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--crimson);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.97zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.97z"/></svg>
-            </div>
-            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Law</h3>
-          </div>
-          <p class="font-body text-sm mb-3" style="color: var(--text-secondary); line-height: 1.6;">
-            The Archduke holds extensive law holdings across his provinces. His authority is unquestioned within his borders &mdash; enforced by military garrisons.
-          </p>
-          <div class="holding-bar" style="width: 85%;"></div>
-          <span class="font-impact text-xs tracking-wider mt-2 block" style="color: var(--text-muted);">Dominant</span>
-        </div>
-
-        <!-- Temple Holdings -->
-        <div class="domain-card p-6 reveal rd2">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-8 h-8 flex items-center justify-center" style="background: var(--gold-dim);">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg>
-            </div>
-            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Temple</h3>
-          </div>
-          <p class="font-body text-sm mb-3" style="color: var(--text-secondary); line-height: 1.6;">
-            Temple holdings are shared between several churches. The worship of Haelyn dominates, though the Archduke keeps religious influence firmly subordinate to secular power.
-          </p>
-          <div class="holding-bar" style="width: 55%; background: linear-gradient(90deg, var(--gold), transparent);"></div>
-          <span class="font-impact text-xs tracking-wider mt-2 block" style="color: var(--text-muted);">Moderate</span>
-        </div>
-
-        <!-- Guild Holdings -->
-        <div class="domain-card p-6 reveal rd3">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-8 h-8 flex items-center justify-center" style="background: var(--gold-dim);">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
-            </div>
-            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Guild</h3>
-          </div>
-          <p class="font-body text-sm mb-3" style="color: var(--text-secondary); line-height: 1.6;">
-            Guild activity is moderate. Trade flows through Seasedge, but the domain's focus on military matters means merchants are tolerated rather than courted.
-          </p>
-          <div class="holding-bar" style="width: 45%; background: linear-gradient(90deg, var(--gold), transparent);"></div>
-          <span class="font-impact text-xs tracking-wider mt-2 block" style="color: var(--text-muted);">Moderate</span>
-        </div>
-
-        <!-- Source Holdings -->
-        <div class="domain-card p-6 reveal rd4">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-8 h-8 flex items-center justify-center" style="background: var(--accent-dim);">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
-            </div>
-            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Source</h3>
-          </div>
-          <p class="font-body text-sm mb-3" style="color: var(--text-secondary); line-height: 1.6;">
-            Source holdings are limited. The Archduke has little interest in arcane matters, leaving magical sources largely unclaimed or contested by wandering wizards.
-          </p>
-          <div class="holding-bar" style="width: 25%; background: linear-gradient(90deg, var(--accent), transparent);"></div>
-          <span class="font-impact text-xs tracking-wider mt-2 block" style="color: var(--text-muted);">Sparse</span>
-        </div>
-
-      </div>
-
-      <!-- Military Strength callout -->
-      <div class="mt-12 reveal">
-        <div class="p-8 lg:p-10" style="background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--crimson);">
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div>
-              <h3 class="font-impact text-2xl tracking-[0.1em] uppercase mb-2" style="color: var(--crimson);">Military Strength</h3>
-              <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-                Boeruine fields the finest professional army in all of Anuire. Battle-hardened from constant northern frontier campaigns, these are career soldiers &mdash; not levied peasants. The Archduke's forces include heavy infantry, armored cavalry, and siege engineers, all commanded by veteran officers who have earned their rank through blood.
-              </p>
-            </div>
-            <div class="flex-shrink-0 text-center lg:text-right">
-              <span class="font-impact text-5xl lg:text-6xl tracking-tighter" style="color: var(--crimson);">A+</span>
-              <span class="block typo-label mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Combat Rating</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-sp-slot="holdings"></div>
     </div>
   </section>
+  </div>
 
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
@@ -1063,79 +958,33 @@
   <!-- ══════════════════════════════════════════════════════
        RELATED DOMAINS
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-primary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
-      <div class="reveal mb-16">
+      <!-- Section header -->
+      <div class="reveal mb-12">
         <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span style="color: var(--accent);">&#9632;</span>&ensp;Connected Domains
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Explore More
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
-          Rivals & <span class="word-accent">Neighbors</span>
+          Related <span class="word-gold">Domains</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- Avanil -->
-        <a href="avanil.html" class="domain-card p-8 reveal rd1 block" style="text-decoration: none;">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--crimson-dim); border: 1px solid var(--crimson);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--crimson);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Avanil</h3>
-              <span class="font-display text-xs tracking-wider uppercase" style="color: var(--crimson);">Primary Rival</span>
-            </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-sp-slot="related">
+        <a href="../regions/anuire.html" class="related-link reveal rd4" data-sp-keep>
+          <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center" style="background: var(--accent-dim); border: 1px solid var(--accent);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
           </div>
-          <p class="font-body text-sm" style="color: var(--text-secondary); line-height: 1.6;">
-            The strongest claimant to the Iron Throne. Prince Avan's diplomacy-first approach stands in stark contrast to Boeruine's military doctrine.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--crimson), transparent);"></div>
-        </a>
-
-        <!-- Talinie -->
-        <a href="talinie.html" class="domain-card p-8 reveal rd2 block" style="text-decoration: none;">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Talinie</h3>
-              <span class="font-display text-xs tracking-wider uppercase" style="color: var(--gold);">Uneasy Neighbor</span>
-            </div>
+          <div class="flex-1">
+            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Anuire</h3>
+            <span class="font-body text-sm" style="color: var(--text-secondary);">Back to Anuire</span>
           </div>
-          <p class="font-body text-sm" style="color: var(--text-secondary); line-height: 1.6;">
-            The neighboring theocracy whose religious authority clashes with Boeruine's secular militarism. A fragile peace holds along the border.
-          </p>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--gold), transparent);"></div>
-        </a>
-
-        <!-- Back to Anuire -->
-        <a href="../regions/anuire.html" class="domain-card p-8 reveal rd3 block flex flex-col justify-between" style="text-decoration: none; border-style: dashed;">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 flex items-center justify-center" style="background: var(--gold-dim); border: 1px solid var(--border);">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
-              </div>
-              <div>
-                <h3 class="font-impact text-xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Anuire Region</h3>
-                <span class="font-display text-xs tracking-wider uppercase" style="color: var(--text-muted);">View All Domains</span>
-              </div>
-            </div>
-            <p class="font-body text-sm" style="color: var(--text-secondary); line-height: 1.6;">
-              Return to the Anuire regional overview to explore other domains of the heartlands.
-            </p>
-          </div>
-          <div class="mt-6 flex items-center gap-2" style="color: var(--gold);">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
-            <span class="font-impact text-sm tracking-wider uppercase">Back to Anuire</span>
-          </div>
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--text-muted);"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
         </a>
 
       </div>
     </div>
   </section>
-
   <!-- ══════════════════════════════════════════════════════
        FOOTER
        ══════════════════════════════════════════════════════ -->
@@ -1151,13 +1000,13 @@
           </p>
           <div class="flex gap-4 mt-6">
             <a href="https://discord.gg/birthright" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Discord">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
             </a>
             <a href="/forum" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Forum">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
             </a>
             <a href="../wiki.html?title=Boeruine" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Wiki">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
             </a>
           </div>
         </div>
@@ -1295,7 +1144,27 @@
       });
     }, { threshold: 0.5 });
     drips.forEach(el => dripObs.observe(el));
+
+    // === PROVINCE BAR ANIMATION ===
+    const bars = document.querySelectorAll('.province-bar-fill');
+    const barObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const target = e.target;
+          const finalWidth = target.style.width;
+          target.style.width = '0%';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              target.style.width = finalWidth;
+            });
+          });
+          barObs.unobserve(target);
+        }
+      });
+    }, { threshold: 0.3 });
+    bars.forEach(el => barObs.observe(el));
   </script>
 
+  <script src="/site-page.js?v=6" defer></script>
 </body>
 </html>

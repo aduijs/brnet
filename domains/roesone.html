@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROESONE — The Young Barony | Birthright.net</title>
-  <meta name="description" content="Explore Roesone, the young barony on Anuire's southern coast. Frontier spirit and new beginnings under Baroness Marlae Roesone.">
-  <meta property="og:title" content="Roesone — The Young Barony">
-  <meta property="og:description" content="A frontier barony carved from the wilderness, where bold rulers forge their own destiny against the shadows of Diemed and the Spider.">
+  <title>ROESONE — The Black Barony, won by the sword and kept by the courts | Birthright.net</title>
+  <meta name="description" content="A young southern barony carved from Diemed&#x27;s lost frontier, ringed by enemies on three sides.">
+  <meta property="og:title" content="Roesone — The Black Barony, won by the sword and kept by the courts">
+  <meta property="og:description" content="A young southern barony carved from Diemed&#x27;s lost frontier, ringed by enemies on three sides.">
   <meta property="og:image" content="../brand_assets/anuire%20800x600.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="showcase-title" content="Roesone">
+  <meta name="showcase-type" content="domain">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +69,10 @@
       --overlay-heavy: rgba(6, 6, 6, 0.92);
       --overlay-medium: rgba(6, 6, 6, 0.7);
       --hero-text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+      /* Forest accent (domain look of the Tuornen pilot) */
+      --forest: #2d6b3f;
+      --forest-dim: rgba(45, 107, 63, 0.15);
+      --forest-glow: rgba(45, 107, 63, 0.25);
     }
 
     [data-theme="light"] {
@@ -96,6 +102,9 @@
       --hero-text-shadow: 0 2px 15px rgba(245,245,243,0.5);
       --accent: #8b1a1a;
       --accent-dim: rgba(139, 26, 26, 0.12);
+      --forest: #1e5430;
+      --forest-dim: rgba(30, 84, 48, 0.12);
+      --forest-glow: rgba(30, 84, 48, 0.18);
     }
 
     /* ═══════════════════════════════════════════
@@ -183,6 +192,12 @@
       color: var(--gold);
     }
 
+    .word-forest {
+      display: inline-block;
+      color: var(--forest);
+      text-shadow: 0 0 40px var(--forest-dim);
+    }
+
     /* ═══════════════════════════════════════════
        ANIMATIONS
        ═══════════════════════════════════════════ */
@@ -206,6 +221,12 @@
     @keyframes pulse-glow {
       0%, 100% { opacity: 0.4; }
       50% { opacity: 0.8; }
+    }
+    @keyframes leafDrift {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
     }
 
     .anim-fade-up { opacity: 0; animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -302,13 +323,13 @@
        ═══════════════════════════════════════════ */
     .hero-scanline {
       position: absolute; top: 0; left: 0; width: 200px; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      background: linear-gradient(90deg, transparent, var(--forest), transparent);
       opacity: 0.3;
       animation: horizontalScan 8s linear infinite;
     }
 
     /* ═══════════════════════════════════════════
-       CARDS
+       CARDS & BLOCKS
        ═══════════════════════════════════════════ */
     .domain-card {
       background: var(--bg-card);
@@ -325,32 +346,101 @@
     .domain-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--accent), transparent);
       opacity: 0;
       transition: opacity 0.4s;
     }
-    .domain-card:hover::before {
-      opacity: 1;
+    .domain-card:hover::before { opacity: 1; }
+
+    .culture-block {
+      padding: 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      position: relative;
+      transition: border-color 0.4s, box-shadow 0.4s, background var(--transition-theme);
+    }
+    .culture-block:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 40px var(--gold-dim);
+    }
+    .culture-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent), var(--gold));
     }
 
-    .region-card {
-      position: relative; overflow: hidden; cursor: pointer;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s;
+    .npc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s, background var(--transition-theme);
     }
-    .region-card:hover {
-      transform: translateY(-6px) scale(1.01);
-      box-shadow: var(--card-hover-shadow);
+    .npc-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--forest);
+      box-shadow: 0 0 40px var(--forest-dim), var(--card-hover-shadow);
     }
-    .region-card img {
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    .npc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--forest), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
     }
-    .region-card:hover img {
-      transform: scale(1.08);
+    .npc-card:hover::before { opacity: 1; }
+
+    .stat-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: background var(--transition-theme), border-color var(--transition-theme);
     }
+
+    .province-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .province-row:last-child { border-bottom: none; }
+
+    .province-bar {
+      height: 4px;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+    .province-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Related domain links */
+    .related-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+    }
+    .related-link:hover {
+      transform: translateX(6px);
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-dim);
+    }
+    .related-link:active { transform: translateX(2px); }
 
     /* ═══════════════════════════════════════════
        DIVIDERS
@@ -424,70 +514,6 @@
       border-bottom: 1px solid var(--border);
     }
     .fact-item:last-child { border-bottom: none; }
-
-    /* ═══════════════════════════════════════════
-       CULTURE BLOCK
-       ═══════════════════════════════════════════ */
-    .culture-block {
-      padding: 2.5rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      position: relative;
-      transition: border-color 0.4s, box-shadow 0.4s, background var(--transition-theme);
-    }
-    .culture-block:hover {
-      border-color: var(--gold);
-      box-shadow: 0 0 40px var(--gold-dim);
-    }
-    .culture-block::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--accent), var(--gold));
-    }
-
-    /* ═══════════════════════════════════════════
-       NPC CARD
-       ═══════════════════════════════════════════ */
-    .npc-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background var(--transition-theme);
-    }
-    .npc-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      box-shadow: 0 0 40px var(--gold-dim), var(--card-hover-shadow);
-    }
-    .npc-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0;
-      transition: opacity 0.4s;
-    }
-    .npc-card:hover::before { opacity: 1; }
-
-    /* ═══════════════════════════════════════════
-       PROVINCE BAR
-       ═══════════════════════════════════════════ */
-    .province-bar {
-      height: 6px;
-      background: var(--bg-surface);
-      position: relative;
-      overflow: hidden;
-    }
-    .province-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--gold));
-      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
 
     /* ═══════════════════════════════════════════
        SECTION TRANSITIONS
@@ -587,7 +613,10 @@
 #wiki-article ul, #wiki-article ol { color: var(--text-secondary); }
 #wiki-article hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 /* === BIRTHRIGHT APEX PATCH END === */
+    /* Edit / History / Log-in links: site-page.js shows the right ones after the login check */
+    [data-sp-edit][hidden], [data-sp-history][hidden], [data-sp-login][hidden] { display: none !important; }
 </style>
+
 </head>
 
 <body>
@@ -652,30 +681,32 @@
   </nav>
 
   <!-- ══════════════════════════════════════════════════════
-       HERO — DOMAIN TITLE CARD (60vh)
+       HERO — ROESONE TITLE CARD
        ══════════════════════════════════════════════════════ -->
-  <section class="relative flex flex-col items-center justify-end grain overflow-hidden" style="background: var(--bg-primary); min-height: 60vh;">
+  <section class="relative flex flex-col items-center justify-end grain overflow-hidden" style="min-height: 60vh; background: var(--bg-primary);">
     <!-- BG Image -->
     <div class="absolute inset-0">
-      <img src="../brand_assets/anuire%20800x600.png" data-fallback="../brand_assets/anuire%20800x600.png" alt="The frontier lands of Roesone" class="w-full h-full object-cover" style="opacity: 0.5; mix-blend-mode: luminosity;">
-      <div class="absolute inset-0" style="background: var(--accent); mix-blend-mode: multiply; opacity: 0.12;"></div>
+      <img src="../brand_assets/anuire%20800x600.png" alt="The frontier lands of Roesone" class="w-full h-full object-cover" style="opacity: 0.5; mix-blend-mode: luminosity;">
+      <!-- Forest color treatment -->
+      <div class="absolute inset-0" style="background: var(--forest); mix-blend-mode: multiply; opacity: 0.2;"></div>
+      <div class="absolute inset-0" style="background: var(--accent); mix-blend-mode: multiply; opacity: 0.08;"></div>
     </div>
     <!-- Gradient overlays -->
     <div class="absolute inset-0" style="background: linear-gradient(to top, var(--bg-primary) 0%, transparent 50%);"></div>
-    <div class="absolute inset-0" style="background: linear-gradient(to bottom, var(--bg-primary) 0%, transparent 40%);"></div>
+    <div class="absolute inset-0" style="background: linear-gradient(to bottom, var(--bg-primary) 0%, transparent 35%);"></div>
     <div class="absolute inset-0" style="background: radial-gradient(ellipse at center 40%, transparent 30%, var(--bg-primary) 80%);"></div>
 
     <!-- Scanline -->
-    <div class="absolute inset-0 z-[2] pointer-events-none" style="background: radial-gradient(ellipse at 20% 80%, rgba(180,140,40,0.15), transparent 50%), linear-gradient(45deg, rgba(140,100,20,0.1), transparent);"></div>
+    <div class="absolute inset-0 z-[2] pointer-events-none" style="background: radial-gradient(ellipse at 30% 70%, var(--hero-glow, rgba(20,80,40,0.25)), transparent 60%), radial-gradient(circle at 70% 30%, rgba(120,140,180,0.1), transparent 40%);"></div>
     <div class="hero-scanline"></div>
 
     <!-- Content -->
-    <div class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12 pb-16 lg:pb-24 w-full">
+    <div class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12 pt-28 lg:pt-32 pb-16 lg:pb-24 w-full">
       <!-- Breadcrumb -->
       <div class="anim-fade-up anim-d1 mb-6">
-        <nav class="flex items-center gap-2 typo-label" style="color: var(--text-muted); font-size: 0.7rem;">
+        <nav class="flex items-center gap-2 typo-label" style="color: var(--text-muted); font-size: 0.7rem;" aria-label="Breadcrumb">
           <a href="../regions/anuire.html" class="transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted);">Anuire</a>
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          <span style="color: var(--accent);">&#9656;</span>
           <span style="color: var(--accent);">Roesone</span>
         </nav>
       </div>
@@ -685,149 +716,119 @@
         <span class="word-accent" style="transform: rotate(-2deg) scale(1.02);">Roesone</span>
       </h1>
 
-      <!-- Subtitle -->
+      <!-- Subtitle (text from wiki page Showcase:Roesone via /site-page.js) -->
       <p class="anim-fade-up anim-d3 font-body text-lg lg:text-xl max-w-2xl mt-6" style="color: var(--text-secondary); line-height: 1.7;">
-        The Young Barony &mdash; Frontier Spirit and New Beginnings
+        <span class="font-display font-semibold" style="color: var(--forest);" data-sp-slot="tagline"></span> <span data-sp-slot="subtitle"></span>
       </p>
+      <!-- Shown when the wiki text cannot be loaded (no JS, or API error) -->
+      <p class="font-body text-base max-w-2xl mt-6 p-4" style="color: var(--text-secondary); border: 1px solid var(--border); background: var(--bg-card);" data-sp-status hidden></p>
+      <noscript>
+        <style>[data-sp-section]{display:none !important}</style>
+        <p class="font-body text-base max-w-2xl mt-6 p-4" style="color: var(--text-secondary); border: 1px solid var(--border);">
+          This page loads its text from the wiki. Read it on the wiki: <a href="/wiki/index.php/Showcase:Roesone" style="color: var(--gold); text-decoration: underline;">Showcase:Roesone</a>
+        </p>
+      </noscript>
+
+      <!-- CTA -->
+      <div class="anim-fade-up anim-d4 mt-8 flex flex-wrap items-center gap-4">
+        <a href="../wiki.html?title=Roesone" class="btn-primary">
+          Read on Wiki
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="/wiki/index.php?title=Showcase:Roesone&amp;action=edit" class="btn-ghost" data-sp-edit hidden>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Z"/></svg>
+          Edit this page
+        </a>
+        <a href="/wiki/index.php?title=Showcase:Roesone&amp;action=history" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-history hidden>History</a>
+        <a href="/wiki/index.php?title=Special:UserLogin&amp;returnto=brstatic:domains/roesone.html" class="typo-label transition-colors hover:text-[var(--gold)]" style="color: var(--text-muted); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px;" data-sp-login hidden>Log in to edit</a>
+        <a href="../regions/anuire.html" class="btn-ghost">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+          Back to Anuire
+        </a>
+      </div>
     </div>
 
     <!-- Scroll indicator -->
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 anim-fade-up anim-d5">
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 anim-fade-up anim-d5">
       <span class="typo-label" style="color: var(--text-muted); font-size: 0.7rem;">Scroll</span>
-      <div class="w-px h-8" style="background: linear-gradient(to bottom, var(--accent), transparent);"></div>
+      <div class="w-px h-8" style="background: linear-gradient(to bottom, var(--forest), transparent);"></div>
     </div>
   </section>
 
+  <div data-sp-hide-empty="facts provinces">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
     <div class="divider-blood"></div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       DOMAIN STATS
+       STATS — DOMAIN PROFILE
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
 
-        <!-- Left: Core Stats -->
-        <div class="lg:col-span-5 reveal-left">
-          <div class="p-8 lg:p-10" style="background: var(--bg-card); border: 1px solid var(--border);">
+        <!-- Left: Ruler & Key Info (hidden when the wiki has no ruler facts) -->
+        <div class="lg:col-span-5 reveal-left" data-sp-hide-empty="facts">
+          <span class="typo-label block mb-6" style="color: var(--accent);">
+            <span style="color: var(--accent);">&#9632;</span>&ensp;Domain Profile
+          </span>
+          <h2 class="typo-section-head mb-10" style="color: var(--text-primary);">
+            Ruler &amp; <span class="word-forest">Realm</span>
+          </h2>
+
+          <div class="stat-block p-8">
             <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8" style="color: var(--gold);">
-              Domain Overview
+              Ruler
             </h3>
 
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Ruler</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Baroness Marlae Roesone</span>
-              <span class="block font-body text-sm mt-1" style="color: var(--text-secondary);">Female Anuirean, Fighter</span>
+            <div data-sp-slot="facts"></div>
+
+            <div class="mt-6 flex gap-6">
+              <div>
+                <span class="typo-label block mb-2" style="color: var(--text-muted);">Allies</span>
+                <span class="font-display text-sm font-semibold" style="color: var(--forest);" data-sp-slot="allies"></span>
+              </div>
+              <div>
+                <span class="typo-label block mb-2" style="color: var(--text-muted);">Enemies</span>
+                <span class="font-display text-sm font-semibold" style="color: var(--accent);" data-sp-slot="enemies"></span>
+              </div>
             </div>
 
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Bloodline</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Brenna, Minor, 22</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Alignment</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Neutral Good</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Capital</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Caer Roesone</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Allies</span>
-              <span class="font-display text-base font-semibold" style="color: var(--gold);">Aerenwe, Medoere</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Enemies</span>
-              <span class="font-display text-base font-semibold" style="color: var(--accent);">Diemed, The Spider</span>
-            </div>
-
-            <!-- Accent bar -->
-            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--accent), var(--gold));"></div>
+            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--forest), var(--gold));"></div>
           </div>
         </div>
 
         <!-- Right: Provinces -->
-        <div class="lg:col-span-7 reveal-right">
-          <span class="typo-label block mb-6" style="color: var(--accent);">
-            <span style="color: var(--accent);">&#9632;</span>&ensp;Provinces
-          </span>
-          <h2 class="typo-section-head mb-10" style="color: var(--text-primary); font-size: clamp(2.5rem, 6vw, 5rem);">
-            The <span class="word-accent">Five</span> Provinces
-          </h2>
+        <div class="lg:col-span-7 reveal-right" data-sp-hide-empty="provinces">
+          <div class="stat-block p-8">
+            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8" style="color: var(--gold);">
+              Provinces
+            </h3>
 
-          <div class="space-y-8">
-            <!-- Caer Roesone -->
-            <div class="reveal rd1">
-              <div class="flex items-baseline justify-between mb-3">
-                <h4 class="font-impact text-xl tracking-[0.1em] uppercase" style="color: var(--text-primary);">Caer Roesone</h4>
-                <span class="font-display text-sm font-semibold" style="color: var(--gold);">Province 3 / Source 5</span>
-              </div>
-              <div class="province-bar">
-                <div class="province-bar-fill" style="width: 60%;"></div>
-              </div>
-              <p class="font-body text-sm mt-2" style="color: var(--text-muted);">Capital &mdash; The seat of power and the barony's strongest province.</p>
-            </div>
+            <div data-sp-slot="provinces"></div>
 
-            <!-- Fairfield -->
-            <div class="reveal rd2">
-              <div class="flex items-baseline justify-between mb-3">
-                <h4 class="font-impact text-xl tracking-[0.1em] uppercase" style="color: var(--text-primary);">Fairfield</h4>
-                <span class="font-display text-sm font-semibold" style="color: var(--gold);">Province 2 / Source 4</span>
+            <!-- Summary stats -->
+            <div class="mt-8 pt-6 grid grid-cols-3 gap-6" style="border-top: 1px solid var(--border);">
+              <div class="text-center">
+                <span class="font-impact text-3xl tracking-tight" style="color: var(--forest);" data-sp-slot="total-provinces"></span>
+                <span class="typo-label block mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Provinces</span>
               </div>
-              <div class="province-bar">
-                <div class="province-bar-fill" style="width: 40%;"></div>
+              <div class="text-center">
+                <span class="font-impact text-3xl tracking-tight" style="color: var(--gold);" data-sp-slot="total-source"></span>
+                <span class="typo-label block mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Total Source</span>
               </div>
-              <p class="font-body text-sm mt-2" style="color: var(--text-muted);">Rich farmland that feeds the barony.</p>
-            </div>
-
-            <!-- Abbatuor -->
-            <div class="reveal rd3">
-              <div class="flex items-baseline justify-between mb-3">
-                <h4 class="font-impact text-xl tracking-[0.1em] uppercase" style="color: var(--text-primary);">Abbatuor</h4>
-                <span class="font-display text-sm font-semibold" style="color: var(--gold);">Province 2 / Source 3</span>
+              <div class="text-center">
+                <span class="font-impact text-3xl tracking-tight" style="color: var(--accent);" data-sp-slot="total-level"></span>
+                <span class="typo-label block mt-1" style="color: var(--text-muted); font-size: 0.7rem;">Total Level</span>
               </div>
-              <div class="province-bar">
-                <div class="province-bar-fill" style="width: 40%;"></div>
-              </div>
-              <p class="font-body text-sm mt-2" style="color: var(--text-muted);">A frontier province bordering the Spiderfell.</p>
-            </div>
-
-            <!-- Edlin -->
-            <div class="reveal rd4">
-              <div class="flex items-baseline justify-between mb-3">
-                <h4 class="font-impact text-xl tracking-[0.1em] uppercase" style="color: var(--text-primary);">Edlin</h4>
-                <span class="font-display text-sm font-semibold" style="color: var(--gold);">Province 1 / Source 3</span>
-              </div>
-              <div class="province-bar">
-                <div class="province-bar-fill" style="width: 20%;"></div>
-              </div>
-              <p class="font-body text-sm mt-2" style="color: var(--text-muted);">Sparsely populated woodlands on the barony's edge.</p>
-            </div>
-
-            <!-- Ghoried -->
-            <div class="reveal rd5">
-              <div class="flex items-baseline justify-between mb-3">
-                <h4 class="font-impact text-xl tracking-[0.1em] uppercase" style="color: var(--text-primary);">Ghoried</h4>
-                <span class="font-display text-sm font-semibold" style="color: var(--gold);">Province 1 / Source 2</span>
-              </div>
-              <div class="province-bar">
-                <div class="province-bar-fill" style="width: 20%;"></div>
-              </div>
-              <p class="font-body text-sm mt-2" style="color: var(--text-muted);">The most remote province, still largely untamed wilderness.</p>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
+  </div>
 
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
@@ -837,75 +838,41 @@
   <!-- ══════════════════════════════════════════════════════
        OVERVIEW
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-primary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+
         <!-- Left: Lore text -->
         <div class="lg:col-span-8 reveal-left">
           <span class="typo-label block mb-6" style="color: var(--accent);">
             <span style="color: var(--accent);">&#9632;</span>&ensp;Overview
           </span>
           <h2 class="typo-section-head mb-8" style="color: var(--text-primary);">
-            The <span class="word-accent">Young</span> Barony
+            Lore &amp; <span class="word-accent">History</span>
           </h2>
-          <div class="space-y-6 font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;">
-            <p>
-              Roesone is a young barony on Anuire's southern coast, carved from the wilderness barely two generations ago. It represents everything that is possible in Cerilia for those bold enough to seize their destiny. The domain was founded by Daen Roesone, a mercenary captain who led his company into the untamed lands between Diemed and Aerenwe and claimed them as his own.
-            </p>
-            <p>
-              Today, Roesone is ruled by Baroness Marlae Roesone, Daen's granddaughter. She inherited a small but growing domain surrounded by enemies &mdash; the aggressive Baron of Diemed to the north who considers Roesone's land rightfully his, and the terrifying Spider to the east, whose web of influence extends from the dark Spiderfell forest.
-            </p>
-            <p>
-              Despite these threats, Roesone thrives. The Baroness is a capable ruler who has earned the loyalty of her people through fairness and courage. The domain's frontier spirit attracts adventurers, settlers, and those seeking a fresh start. Roesone is often recommended as the ideal starting domain for new Birthright campaigns &mdash; it's small enough to manage, interesting enough to be compelling, and threatened enough to keep players on their toes.
-            </p>
-          </div>
+          <div class="space-y-6 font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;" data-sp-slot="intro"></div>
         </div>
 
-        <!-- Right: Quick reference -->
+        <!-- Right: Atmospheric sidebar -->
         <div class="lg:col-span-4 reveal-right">
-          <div class="p-8" style="background: var(--bg-card); border: 1px solid var(--border);">
-            <h3 class="font-impact text-lg tracking-[0.15em] uppercase mb-6" style="color: var(--gold);">
-              Why Play Roesone?
+          <div class="p-8 relative overflow-hidden" style="background: var(--bg-card); border: 1px solid var(--border);">
+            <!-- Decorative forest glow -->
+            <div class="absolute top-0 right-0 w-32 h-32 rounded-full" style="background: radial-gradient(circle, var(--forest-glow), transparent); filter: blur(40px);"></div>
+
+            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8 relative" style="color: var(--gold);">
+              At a Glance
             </h3>
-            <div class="space-y-5">
-              <div class="flex items-start gap-4">
-                <div class="w-8 h-8 flex-shrink-0 flex items-center justify-center mt-1" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"/></svg>
-                </div>
-                <div>
-                  <span class="font-display text-sm font-semibold block mb-1" style="color: var(--text-primary);">Ideal Starting Domain</span>
-                  <span class="font-body text-sm" style="color: var(--text-muted);">Small, manageable, perfectly balanced for new players.</span>
-                </div>
-              </div>
 
-              <div class="flex items-start gap-4">
-                <div class="w-8 h-8 flex-shrink-0 flex items-center justify-center mt-1" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.75c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
-                </div>
-                <div>
-                  <span class="font-display text-sm font-semibold block mb-1" style="color: var(--text-primary);">Constant Threats</span>
-                  <span class="font-body text-sm" style="color: var(--text-muted);">Diemed and the Spider keep tension high.</span>
-                </div>
-              </div>
+            <div class="space-y-5 relative" data-sp-slot="glance"></div>
 
-              <div class="flex items-start gap-4">
-                <div class="w-8 h-8 flex-shrink-0 flex items-center justify-center mt-1" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
-                </div>
-                <div>
-                  <span class="font-display text-sm font-semibold block mb-1" style="color: var(--text-primary);">Room to Grow</span>
-                  <span class="font-body text-sm" style="color: var(--text-muted);">Frontier spirit means expansion and adventure.</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--accent), var(--gold));"></div>
+            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--forest), var(--gold));"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <div data-sp-hide-empty="figures">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-secondary);">
     <div class="divider-blood"></div>
@@ -914,230 +881,74 @@
   <!-- ══════════════════════════════════════════════════════
        KEY NPCs
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-secondary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <!-- Section header -->
-      <div class="reveal mb-16">
+      <div class="reveal mb-14">
         <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span style="color: var(--accent);">&#9632;</span>&ensp;Key Figures
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Figures of Note
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
-          Notable <span class="word-accent">NPCs</span>
+          Key <span class="word-accent">Characters</span>
         </h2>
       </div>
 
-      <!-- NPC grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-        <!-- Baroness Marlae Roesone -->
-        <div class="npc-card p-8 reveal rd1">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-2xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Baroness Marlae</h3>
-              <span class="typo-label" style="color: var(--text-muted); font-size: 0.7rem;">Ruler of Roesone</span>
-            </div>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            Young, determined, and surprisingly skilled at both politics and swordplay. Marlae inherited the barony after her father's death and has proven to be a natural leader. She commands fierce loyalty from her people and isn't afraid to lead from the front.
-          </p>
-          <div class="mt-6 flex items-center gap-3" style="color: var(--text-muted);">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.047 8.287 8.287 0 009 9.601a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48Z"/></svg>
-            <span class="typo-label" style="font-size: 0.7rem;">Fighter &middot; Brenna Bloodline &middot; Neutral Good</span>
-          </div>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--accent), transparent);"></div>
-        </div>
-
-        <!-- Orthien Tane -->
-        <div class="npc-card p-8 reveal rd2">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09ZM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456Z"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-2xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Orthien Tane</h3>
-              <span class="typo-label" style="color: var(--text-muted); font-size: 0.7rem;">Court Wizard</span>
-            </div>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            The Baroness's chief advisor and Court Wizard. Tane is one of the few true wizards in the southern coast region. He controls the magical sources within Roesone's borders.
-          </p>
-          <div class="mt-6 flex items-center gap-3" style="color: var(--text-muted);">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09Z"/></svg>
-            <span class="typo-label" style="font-size: 0.7rem;">Wizard &middot; Source Holdings &middot; Advisor</span>
-          </div>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--gold), transparent);"></div>
-        </div>
-
-        <!-- Abbot Huire Diem -->
-        <div class="npc-card p-8 reveal rd3">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0Z"/></svg>
-            </div>
-            <div>
-              <h3 class="font-impact text-2xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Abbot Huire Diem</h3>
-              <span class="typo-label" style="color: var(--text-muted); font-size: 0.7rem;">Temple Leader</span>
-            </div>
-          </div>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            The abbot of the Impregnable Heart of Haelyn temple in Roesone. He is a devout and good man who supports the Baroness, but worries that her focus on military matters may be neglecting the spiritual needs of the people.
-          </p>
-          <div class="mt-6 flex items-center gap-3" style="color: var(--text-muted);">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0Z"/></svg>
-            <span class="typo-label" style="font-size: 0.7rem;">Priest &middot; Haelyn &middot; Temple Holdings</span>
-          </div>
-          <div class="mt-6 h-px" style="background: linear-gradient(90deg, var(--gold), transparent);"></div>
-        </div>
-
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-sp-slot="figures"></div>
     </div>
   </section>
+  </div>
 
+  <div data-sp-hide-empty="relations">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
     <div class="divider-blood"></div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       POLITICAL SITUATION
+       POLITICAL LANDSCAPE
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-primary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <!-- Section header -->
-      <div class="reveal mb-16">
+      <div class="reveal mb-14">
         <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span style="color: var(--accent);">&#9632;</span>&ensp;Threats & Challenges
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Threats & Alliances
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
-          Political <span class="word-accent">Situation</span>
+          Political <span class="word-accent">Landscape</span>
         </h2>
       </div>
 
-      <!-- Threat blocks -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-        <!-- The Diemed Threat -->
-        <div class="culture-block reveal rd1">
-          <span class="typo-label block mb-4" style="color: var(--accent);">01</span>
-          <h3 class="font-impact text-3xl tracking-[0.05em] uppercase mb-5" style="color: var(--text-primary);">
-            The Diemed Threat
-          </h3>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            Baron Heirl Diem of Diemed claims Roesone's lands as rightfully belonging to his domain. He views the barony as an illegitimate splinter state carved from territory that was once part of greater Diemed. Open conflict is always simmering just beneath the surface, and Diem's army vastly outnumbers Roesone's forces.
-          </p>
-          <div class="mt-6 flex items-center gap-3" style="color: var(--text-muted);">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
-            <span class="typo-label" style="font-size: 0.7rem;">Military &middot; Territorial &middot; Imminent</span>
-          </div>
-        </div>
-
-        <!-- The Spider's Shadow -->
-        <div class="culture-block reveal rd2">
-          <span class="typo-label block mb-4" style="color: var(--accent);">02</span>
-          <h3 class="font-impact text-3xl tracking-[0.05em] uppercase mb-5" style="color: var(--text-primary);">
-            The Spider's Shadow
-          </h3>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            The Spiderfell, a dark and twisted forest to the east, is home to the awnshegh known as the Spider &mdash; a blooded creature of immense power and alien intelligence. Its web of spies and minions extends deep into Roesone, corrupting and subverting from within. The Spider's influence is subtle, insidious, and terrifying.
-          </p>
-          <div class="mt-6 flex items-center gap-3" style="color: var(--text-muted);">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span class="typo-label" style="font-size: 0.7rem;">Espionage &middot; Corruption &middot; Awnshegh</span>
-          </div>
-        </div>
-
-        <!-- Growing Pains -->
-        <div class="culture-block reveal rd3">
-          <span class="typo-label block mb-4" style="color: var(--gold);">03</span>
-          <h3 class="font-impact text-3xl tracking-[0.05em] uppercase mb-5" style="color: var(--text-primary);">
-            Growing Pains
-          </h3>
-          <p class="font-body text-base" style="color: var(--text-secondary); line-height: 1.7;">
-            Roesone is a young domain still trying to establish itself among the older, more entrenched powers of southern Anuire. The Baroness must build infrastructure, attract settlers, secure trade agreements, and forge alliances &mdash; all while fending off enemies on multiple fronts. Every resource is stretched thin, every decision matters.
-          </p>
-          <div class="mt-6 flex items-center gap-3" style="color: var(--text-muted);">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.306a11.95 11.95 0 015.814-5.518l2.74-1.22m0 0l-5.94-2.281m5.94 2.28l-2.28 5.941"/></svg>
-            <span class="typo-label" style="font-size: 0.7rem;">Expansion &middot; Diplomacy &middot; Survival</span>
-          </div>
-        </div>
-
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-sp-slot="relations"></div>
     </div>
   </section>
+  </div>
 
+  <div data-sp-hide-empty="holdings">
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-secondary);">
     <div class="divider-blood"></div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       HOLDINGS & POWER
+       HOLDINGS
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-secondary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-secondary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
-        <!-- Left: Text -->
-        <div class="lg:col-span-7 reveal-left">
-          <span class="typo-label block mb-6" style="color: var(--accent);">
-            <span style="color: var(--accent);">&#9632;</span>&ensp;Strength & Resources
-          </span>
-          <h2 class="typo-section-head mb-8" style="color: var(--text-primary);">
-            Holdings & <span class="word-accent">Power</span>
-          </h2>
-          <div class="space-y-6 font-body text-lg" style="color: var(--text-secondary); line-height: 1.7;">
-            <p>
-              Roesone's holdings are modest but growing. The Baroness controls the law throughout her domain, though her grip is not absolute in the more remote provinces. The Impregnable Heart of Haelyn holds the temple holdings, while Orthien Tane controls the few magical sources that exist.
-            </p>
-            <p>
-              Military strength is limited but determined. Roesone can field a small but loyal army, supplemented by militia from its frontier provinces. What the barony lacks in numbers, it makes up for in the fierce determination of its people &mdash; settlers who chose this land and will fight to keep it.
-            </p>
-            <p>
-              Trade is developing, with guild holdings slowly expanding as the barony grows more stable. The southern coast location provides potential for maritime commerce, though this potential is largely untapped.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right: Power summary -->
-        <div class="lg:col-span-5 reveal-right">
-          <div class="p-8 lg:p-10" style="background: var(--bg-card); border: 1px solid var(--border);">
-            <h3 class="font-impact text-xl tracking-[0.15em] uppercase mb-8" style="color: var(--gold);">
-              Power Summary
-            </h3>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Law Holdings</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Baroness Marlae (all provinces)</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Temple Holdings</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Impregnable Heart of Haelyn</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Source Holdings</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Orthien Tane (Court Wizard)</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Guild Holdings</span>
-              <span class="font-display text-base font-semibold" style="color: var(--text-primary);">Developing &mdash; contested</span>
-            </div>
-
-            <div class="fact-item">
-              <span class="typo-label block mb-2" style="color: var(--text-muted);">Military</span>
-              <span class="font-display text-base font-semibold" style="color: var(--accent);">Small but loyal standing army</span>
-            </div>
-
-            <div class="mt-8 h-1 w-16" style="background: linear-gradient(90deg, var(--accent), var(--gold));"></div>
-          </div>
-        </div>
+      <!-- Section header -->
+      <div class="reveal mb-14">
+        <span class="typo-label block mb-6" style="color: var(--gold);">
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Power Structure
+        </span>
+        <h2 class="typo-section-head" style="color: var(--text-primary);">
+          Holdings & <span class="word-forest">Assets</span>
+        </h2>
       </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-sp-slot="holdings"></div>
     </div>
   </section>
+  </div>
 
   <!-- Blood drip divider -->
   <div class="py-10" style="background: var(--bg-primary);">
@@ -1147,101 +958,33 @@
   <!-- ══════════════════════════════════════════════════════
        RELATED DOMAINS
        ══════════════════════════════════════════════════════ -->
-  <section class="relative grain" style="background: var(--bg-primary); padding: 6rem 0;">
+  <section data-sp-section class="relative grain" style="background: var(--bg-primary); padding: 5rem 0;">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
       <!-- Section header -->
       <div class="reveal mb-12">
         <span class="typo-label block mb-6" style="color: var(--gold);">
-          <span style="color: var(--accent);">&#9632;</span>&ensp;Neighbors & Rivals
+          <span style="color: var(--accent);">&#9632;</span>&ensp;Explore More
         </span>
         <h2 class="typo-section-head" style="color: var(--text-primary);">
           Related <span class="word-gold">Domains</span>
         </h2>
       </div>
 
-      <!-- Domain grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-
-        <!-- Diemed -->
-        <div class="domain-card p-8 reveal rd1">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
-            </div>
-            <h3 class="font-impact text-2xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Diemed</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-sp-slot="related">
+        <a href="../regions/anuire.html" class="related-link reveal rd4" data-sp-keep>
+          <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center" style="background: var(--accent-dim); border: 1px solid var(--accent);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
           </div>
-          <p class="font-body text-sm" style="color: var(--text-secondary); line-height: 1.7;">
-            Roesone's greatest military threat. Baron Heirl Diem claims the barony's lands as his own and will stop at nothing to reclaim them.
-          </p>
-          <div class="mt-4">
-            <span class="typo-label inline-block px-3 py-1" style="font-size: 0.7rem; background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent);">Enemy</span>
+          <div class="flex-1">
+            <h3 class="font-impact text-lg tracking-[0.1em] uppercase" style="color: var(--text-primary);">Anuire</h3>
+            <span class="font-body text-sm" style="color: var(--text-secondary);">Back to Anuire</span>
           </div>
-          <div class="mt-5 h-px" style="background: linear-gradient(90deg, var(--accent), transparent);"></div>
-        </div>
-
-        <!-- Aerenwe -->
-        <div class="domain-card p-8 reveal rd2">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
-            </div>
-            <h3 class="font-impact text-2xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Aerenwe</h3>
-          </div>
-          <p class="font-body text-sm" style="color: var(--text-secondary); line-height: 1.7;">
-            A forested realm to the south and a steadfast ally. The elven queen of Aerenwe shares Roesone's distrust of Diemed.
-          </p>
-          <div class="mt-4">
-            <span class="typo-label inline-block px-3 py-1" style="font-size: 0.7rem; background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold);">Ally</span>
-          </div>
-          <div class="mt-5 h-px" style="background: linear-gradient(90deg, var(--gold), transparent);"></div>
-        </div>
-
-        <!-- Medoere -->
-        <div class="domain-card p-8 reveal rd3">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--gold-dim); border: 1px solid var(--gold);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--gold);"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0Z"/></svg>
-            </div>
-            <h3 class="font-impact text-2xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">Medoere</h3>
-          </div>
-          <p class="font-body text-sm" style="color: var(--text-secondary); line-height: 1.7;">
-            A small theocracy devoted to Ruornil, god of magic. Medoere and Roesone share a common enemy in Diemed and cooperate when possible.
-          </p>
-          <div class="mt-4">
-            <span class="typo-label inline-block px-3 py-1" style="font-size: 0.7rem; background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold);">Ally</span>
-          </div>
-          <div class="mt-5 h-px" style="background: linear-gradient(90deg, var(--gold), transparent);"></div>
-        </div>
-
-        <!-- The Spiderfell -->
-        <div class="domain-card p-8 reveal rd4">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--accent-dim); border: 1px solid var(--accent);">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <h3 class="font-impact text-2xl tracking-[0.08em] uppercase" style="color: var(--text-primary);">The Spiderfell</h3>
-          </div>
-          <p class="font-body text-sm" style="color: var(--text-secondary); line-height: 1.7;">
-            A cursed forest ruled by the awnshegh known as the Spider. Its dark influence seeps into Roesone's eastern provinces.
-          </p>
-          <div class="mt-4">
-            <span class="typo-label inline-block px-3 py-1" style="font-size: 0.7rem; background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent);">Threat</span>
-          </div>
-          <div class="mt-5 h-px" style="background: linear-gradient(90deg, var(--accent), transparent);"></div>
-        </div>
-
-      </div>
-
-      <!-- Back to Anuire CTA -->
-      <div class="reveal mt-16 text-center">
-        <a href="../regions/anuire.html" class="btn-ghost">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0 7.5-7.5M3 12h18"/></svg>
-          Back to Anuire
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--text-muted);"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
         </a>
+
       </div>
     </div>
   </section>
-
   <!-- ══════════════════════════════════════════════════════
        FOOTER
        ══════════════════════════════════════════════════════ -->
@@ -1260,10 +1003,10 @@
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.028z"/></svg>
             </a>
             <a href="/forum" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Forum">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
             </a>
             <a href="../wiki.html?title=Roesone" class="social-icon w-9 h-9 flex items-center justify-center transition-colors" style="border: 1px solid var(--border); color: var(--text-muted);" aria-label="Wiki">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
             </a>
           </div>
         </div>
@@ -1402,17 +1145,17 @@
     }, { threshold: 0.5 });
     drips.forEach(el => dripObs.observe(el));
 
-    // === PROVINCE BARS — animate on scroll ===
+    // === PROVINCE BAR ANIMATION ===
     const bars = document.querySelectorAll('.province-bar-fill');
     const barObs = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
           const target = e.target;
-          const width = target.style.width;
+          const finalWidth = target.style.width;
           target.style.width = '0%';
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-              target.style.width = width;
+              target.style.width = finalWidth;
             });
           });
           barObs.unobserve(target);
@@ -1422,5 +1165,6 @@
     bars.forEach(el => barObs.observe(el));
   </script>
 
+  <script src="/site-page.js?v=6" defer></script>
 </body>
 </html>
