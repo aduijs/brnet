@@ -149,6 +149,38 @@
 #wiki-article ul, #wiki-article ol { color: var(--text-secondary); }
 #wiki-article hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 /* === BIRTHRIGHT APEX PATCH END === */
+
+/* === WIKI BROWSE OVERVIEW (2026-12-16) ===
+   Shown under the search box while no search is active. Content comes live
+   from the wiki Main_Page (see the browse script below); the markup in
+   #wb-groups is the static fallback. Selectors start with #wiki-browse so
+   they win over the generic #wiki-article a/ul/li/h3 rules above. */
+#wiki-browse{margin-top:0.5rem}
+#wiki-browse .wb-group{margin-top:3rem}
+#wiki-browse .wb-group:first-child{margin-top:0}
+#wiki-browse .wb-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem 1rem;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:0.75rem;margin:0 0 1.25rem}
+#wiki-browse .wb-group-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:0.03em;text-transform:uppercase;color:var(--text-primary);line-height:1;margin:0}
+#wiki-browse a.wb-more{font-family:'Cinzel',serif;font-size:0.65rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);text-decoration:none;white-space:nowrap}
+#wiki-browse a.wb-more:hover{color:var(--crimson-bright)}
+#wiki-browse .wb-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0.75rem}
+#wiki-browse a.wiki-card{text-decoration:none;color:inherit}
+#wiki-browse .wb-tile{padding:0.85rem 1rem}
+#wiki-browse .wb-tile .wiki-card-title{display:block;font-size:1.15rem}
+#wiki-browse .wb-meta{display:block;font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-top:0.35rem}
+#wiki-browse .wb-chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.75rem}
+#wiki-browse .wb-chapter{background:var(--bg-card);border:1px solid var(--border);padding:1rem 1.1rem 0.9rem;position:relative;overflow:hidden}
+#wiki-browse .wb-chapter .card-accent{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.6}
+#wiki-browse .wb-chapter-label{display:block;font-family:'Cinzel',serif;font-size:0.6rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.2rem}
+#wiki-browse a.wb-chapter-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-primary);text-decoration:none;line-height:1.1}
+#wiki-browse a.wb-chapter-title:hover{color:var(--gold)}
+#wiki-browse ul.wb-list{list-style:none;padding:0;margin:0.6rem 0 0}
+#wiki-browse ul.wb-list li{margin:0 0 0.25rem;line-height:1.35}
+#wiki-browse ul.wb-list a{font-family:'Crimson Pro',serif;font-size:1rem;color:var(--text-secondary);text-decoration:none;border-bottom:1px solid transparent;transition:color 0.2s,border-color 0.2s}
+#wiki-browse ul.wb-list a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+#wiki-browse .wb-foot{margin-top:3.5rem;text-align:center}
+#wiki-browse a.btn-ghost{text-decoration:none;font-size:0.95rem}
+@media(max-width:480px){#wiki-browse .wb-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem}#wiki-browse .wb-tile{padding:0.7rem 0.75rem}#wiki-browse .wb-tile .wiki-card-title{font-size:1rem}#wiki-browse a.btn-ghost{padding:0.9rem 1.25rem}}
+/* === WIKI BROWSE OVERVIEW END === */
 </style>
 </head>
 <body>
@@ -223,11 +255,60 @@
         <div id="empty-state" class="hidden">
           <div class="reveal mb-8">
             <h2 class="typo-section-head" style="color:var(--text-primary);">Browse the Wiki</h2>
-            <p class="font-body text-lg mt-2" style="color:var(--text-muted);">14,000+ articles. Type in the search bar above to explore.</p>
+            <p class="font-body text-lg mt-2" style="color:var(--text-muted);">14,000+ articles. Search above, or start from one of the entry points below.</p>
           </div>
           <div id="wiki-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
           <p id="wiki-results-loading" class="wiki-results-status hidden">Searching wiki&hellip;</p>
-          <p id="wiki-results-empty" class="wiki-results-status">Type at least 2 characters in the search bar to begin.</p>
+          <p id="wiki-results-empty" class="wiki-results-status hidden">Type at least 2 characters in the search bar to begin.</p>
+
+          <!-- Browse overview: live from the wiki Main_Page (script below).
+               What is inside #wb-groups now is the static fallback (no JS, API down or slow). -->
+          <div id="wiki-browse" data-source="static">
+            <div id="wb-groups">
+              <div class="wb-group">
+                <div class="wb-group-head"><h3 class="wb-group-title">Birthright Lore</h3></div>
+                <div class="wb-tiles">
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/The_land_of_Cerilia"><div class="card-accent"></div><span class="wiki-card-title">The land of Cerilia</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Timeline_of_Cerilia"><div class="card-accent"></div><span class="wiki-card-title">Timeline of Cerilia</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Anuire"><div class="card-accent"></div><span class="wiki-card-title">Anuire</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Brechtur"><div class="card-accent"></div><span class="wiki-card-title">Brecht&uuml;r</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Khinasi"><div class="card-accent"></div><span class="wiki-card-title">Khinasi</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Rjurik_Highlands"><div class="card-accent"></div><span class="wiki-card-title">The Rjurik Highlands</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Vosgaard"><div class="card-accent"></div><span class="wiki-card-title">Vosgaard</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Bloodlines"><div class="card-accent"></div><span class="wiki-card-title">Bloodlines</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Domain_and_Regency"><div class="card-accent"></div><span class="wiki-card-title">Domain and Regency</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Encyclopedia_of_Cerilia"><div class="card-accent"></div><span class="wiki-card-title">Encyclopedia of Cerilia</span></a>
+                </div>
+              </div>
+              <div class="wb-group">
+                <div class="wb-group-head"><h3 class="wb-group-title">Birthright Campaign Setting (D&amp;D 3.5/D20 version)</h3></div>
+                <div class="wb-tiles">
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/BRCS:Main_Page"><div class="card-accent"></div><span class="wiki-card-title">Campaign Setting overview</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/BRCS:Chapter_one/Character"><div class="card-accent"></div><span class="wiki-card-title">Characters</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/BRCS:Chapter_two/Blood_and_regency"><div class="card-accent"></div><span class="wiki-card-title">Blood and regency</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/BRCS:Chapter_three/Magic"><div class="card-accent"></div><span class="wiki-card-title">Magic</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/BRCS:Chapter_five/Ruling_a_domain"><div class="card-accent"></div><span class="wiki-card-title">Ruling a domain</span></a>
+                </div>
+              </div>
+              <div class="wb-group">
+                <div class="wb-group-head"><h3 class="wb-group-title">Fan Based</h3></div>
+                <div class="wb-tiles">
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Adventure"><div class="card-accent"></div><span class="wiki-card-title">Adventures</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Campaign"><div class="card-accent"></div><span class="wiki-card-title">Campaigns</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/House_rules"><div class="card-accent"></div><span class="wiki-card-title">House rules</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Locations"><div class="card-accent"></div><span class="wiki-card-title">Locations</span></a>
+                  <a class="wiki-card wb-tile" href="/wiki/index.php/Monsters,_NPCs_and_Awnsheghlien"><div class="card-accent"></div><span class="wiki-card-title">Monsters, NPCs and Awnsheghlien</span></a>
+                </div>
+              </div>
+            </div>
+            <div id="wb-recent" class="wb-group hidden">
+              <div class="wb-group-head"><h3 class="wb-group-title">Recently changed</h3><a class="wb-more" href="/wiki/index.php/Special:RecentChanges">All changes &rarr;</a></div>
+              <div id="wb-recent-tiles" class="wb-tiles"></div>
+            </div>
+            <div class="wb-foot">
+              <a class="btn-ghost inline-flex" href="https://birthright.net/wiki/index.php/Main_Page">Open the full wiki front page &rarr;</a>
+            </div>
+          </div>
         </div>
         <div id="error-state" class="wiki-empty-state text-center py-20 hidden">
           <p id="error-message" class="font-body text-lg mb-8" style="color:var(--text-muted); line-height:1.65;">Nothing matched your search.</p>
@@ -416,6 +497,161 @@
         });
     }
 
+    /* ── Browse overview (live from the wiki Main_Page) ──
+       Builds one group per level-2 section of Main_Page. Security: nothing
+       from the wiki goes into innerHTML. The parsed HTML is read in an inert
+       DOMParser document; only link text (textContent) and hrefs that match
+       /wiki/index.php/<Title> are copied out. On API error, HTTP error,
+       empty result or a 5 s timeout the static fallback markup stays. */
+    const browseEl=document.getElementById('wiki-browse');
+    function syncBrowse(){
+      // Visible while no search is active (fewer than 2 characters typed)
+      browseEl.classList.toggle('hidden',searchInput.value.trim().length>=2);
+    }
+    (function(){
+      const API='/api.php',TIMEOUT_MS=5000,PREFIX='/wiki/index.php/';
+      const groupsEl=document.getElementById('wb-groups');
+      const recentEl=document.getElementById('wb-recent');
+      const recentTiles=document.getElementById('wb-recent-tiles');
+      // Filter: help, meta, policy, licence and account pages are not content.
+      const SKIP_NS=/^(Help|Special|Template|MediaWiki|User|User talk|Talk|File|Image|Project|BRWiki|Module):/i;
+      const SKIP_PREFIX=/^(Policy\/|Category:BRWiki)/i;
+      const SKIP_TITLES=new Set(['Main Page','Community portal','About','FAQ','Policies','Templates','RegisterForum','BR forum',
+        'How to edit a page','Article','Category','Birthright license agreement','Wizards of the Coast','Fan fiction guidelines','Download']);
+      const HREF_OK=/^\/wiki\/index\.php\/[^?\s"'<>\\]+$/;
+
+      function api(qs){
+        const ctl=new AbortController();
+        const t=setTimeout(()=>ctl.abort(),TIMEOUT_MS);
+        return fetch(API+'?'+qs,{signal:ctl.signal,credentials:'same-origin'})
+          .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+          .finally(()=>clearTimeout(t));
+      }
+      function skipTitle(title){return SKIP_NS.test(title)||SKIP_PREFIX.test(title)||SKIP_TITLES.has(title);}
+      function linkInfo(a){
+        if(!a)return null;
+        const href=a.getAttribute('href')||'';
+        if(!HREF_OK.test(href))return null;               // external, redlink (?action=edit), anything odd
+        if(a.classList.contains('new')||a.classList.contains('external'))return null;
+        let title;
+        try{title=decodeURIComponent(href.slice(PREFIX.length).split('#')[0]).replace(/_/g,' ');}catch(e){return null;}
+        if(!title||skipTitle(title))return null;
+        const text=a.textContent.replace(/\s*»\s*$/,'').replace(/\s+/g,' ').trim();
+        return text?{href:href,text:text}:null;
+      }
+      function titleHref(title){
+        return PREFIX+encodeURIComponent(title.replace(/ /g,'_')).replace(/%2F/gi,'/').replace(/%3A/gi,':').replace(/%2C/gi,',');
+      }
+
+      function parseMainPage(html){
+        const doc=new DOMParser().parseFromString(html,'text/html');   // inert: scripts never run here
+        const root=doc.querySelector('.mw-parser-output')||doc.body;
+        const sections=[];let sec=null,block=null;
+        for(const el of root.children){
+          if(el.tagName==='H2'){
+            const hl=el.querySelector('.mw-headline')||el;
+            sec={title:hl.textContent.replace(/\s+/g,' ').trim(),more:linkInfo(hl.querySelector('a')),blocks:[],seen:new Set()};
+            sections.push(sec);block=null;continue;
+          }
+          if(!sec)continue;                                  // intro text above the first heading
+          if(el.tagName==='P'){
+            // "<b>Chapter one: <a>Characters</a></b>" starts a sub-group
+            const b=el.querySelector('b');const head=b&&linkInfo(b.querySelector('a'));
+            if(head){
+              const label=b.textContent.split(':')[0].replace(/\s+/g,' ').trim();
+              block={label:label===head.text?'':label,head:head,items:[]};sec.blocks.push(block);
+            }
+            continue;
+          }
+          if(el.tagName==='UL'||el.tagName==='OL'){
+            for(const li of el.children){
+              if(li.tagName!=='LI')continue;
+              const info=linkInfo(li.querySelector('a'));
+              if(!info||sec.seen.has(info.href))continue;
+              sec.seen.add(info.href);
+              if(!block){block={label:'',head:null,items:[]};sec.blocks.push(block);}
+              block.items.push(info);
+            }
+          }
+        }
+        return sections
+          .map(s=>({title:s.title,more:s.more,blocks:s.blocks.filter(b=>b.head||b.items.length)}))
+          .filter(s=>s.title&&s.blocks.length);
+      }
+
+      function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+      function link(info,cls){const a=el('a',cls);a.setAttribute('href',info.href);return a;}
+      function tile(info,meta){
+        const a=link(info,'wiki-card wb-tile');
+        a.appendChild(el('div','card-accent'));
+        a.appendChild(el('span','wiki-card-title',info.text));
+        if(meta)a.appendChild(el('span','wb-meta',meta));
+        return a;
+      }
+      function renderSection(s){
+        const g=el('div','wb-group');
+        const head=el('div','wb-group-head');
+        head.appendChild(el('h3','wb-group-title',s.title));
+        if(s.more){const m=link(s.more,'wb-more');m.textContent='Open '+s.more.text+' →';head.appendChild(m);}
+        g.appendChild(head);
+        if(s.blocks.some(b=>b.head)){
+          const grid=el('div','wb-chapters');
+          s.blocks.forEach(b=>{
+            const c=el('div','wb-chapter');c.appendChild(el('div','card-accent'));
+            if(b.label)c.appendChild(el('span','wb-chapter-label',b.label));
+            if(b.head){const t=link(b.head,'wb-chapter-title');t.textContent=b.head.text;c.appendChild(t);}
+            if(b.items.length){
+              const ul=el('ul','wb-list');
+              b.items.forEach(i=>{const li=el('li');const a=link(i);a.textContent=i.text;li.appendChild(a);ul.appendChild(li);});
+              c.appendChild(ul);
+            }
+            grid.appendChild(c);
+          });
+          g.appendChild(grid);
+        }else{
+          const grid=el('div','wb-tiles');
+          s.blocks.forEach(b=>b.items.forEach(i=>grid.appendChild(tile(i))));
+          g.appendChild(grid);
+        }
+        return g;
+      }
+
+      api('action=parse&page=Main_Page&prop=text&disableeditsection=1&format=json&formatversion=2')
+        .then(d=>{
+          const sections=parseMainPage((d&&d.parse&&d.parse.text)||'');
+          const total=sections.reduce((n,s)=>n+s.blocks.reduce((m,b)=>m+b.items.length+(b.head?1:0),0),0);
+          if(!sections.length||total<3)return;                // keep the static fallback
+          const frag=document.createDocumentFragment();
+          sections.forEach(s=>frag.appendChild(renderSection(s)));
+          groupsEl.replaceChildren(frag);
+          browseEl.setAttribute('data-source','live');
+        })
+        .catch(()=>{browseEl.setAttribute('data-source','static');});
+
+      // Recently changed: main namespace, no bots, no minor edits, no redirects
+      const rel=(typeof Intl!=='undefined'&&Intl.RelativeTimeFormat)?new Intl.RelativeTimeFormat('en',{numeric:'auto'}):null;
+      function ago(ts){
+        const s=(Date.parse(ts)-Date.now())/1000;
+        if(!rel||isNaN(s))return '';
+        const steps=[[60,'second'],[3600,'minute'],[86400,'hour'],[2592000,'day'],[31536000,'month']];
+        if(Math.abs(s)<60)return 'just now';
+        for(let i=1;i<steps.length;i++){if(Math.abs(s)<steps[i][0])return rel.format(Math.round(s/steps[i-1][0]),steps[i-1][1]);}
+        return rel.format(Math.round(s/31536000),'year');
+      }
+      api('action=query&list=recentchanges&rcnamespace=0&rcshow=!bot|!minor|!redirect&rctype=edit|new&rcprop=title|timestamp&rclimit=50&format=json&formatversion=2')
+        .then(d=>{
+          const rc=(d&&d.query&&d.query.recentchanges)||[];
+          const seen=new Set();let n=0;
+          rc.forEach(r=>{
+            if(n>=8||!r.title||seen.has(r.title)||skipTitle(r.title))return;
+            seen.add(r.title);n++;
+            recentTiles.appendChild(tile({href:titleHref(r.title),text:r.title},ago(r.timestamp)));
+          });
+          if(n>=3)recentEl.classList.remove('hidden');
+        })
+        .catch(()=>{});                                      // optional row: stays hidden
+    })();
+
     /* ── Search ── */
     const searchInput=document.getElementById('search-input');
     const wikiGrid=document.getElementById('wiki-results-grid');
@@ -494,10 +730,13 @@
         heroTitle.innerHTML='<span class="word-gold">Wiki</span>';
         document.title='Wiki — Birthright.net';
       }
+      syncBrowse();
       if(q.length<2){
+        gridReqId++; // drop any search still in flight
         wikiGrid.innerHTML='';
         wikiGridLoading.classList.add('hidden');
-        wikiGridEmpty.classList.remove('hidden');
+        // Empty box: the browse overview is the content, no hint needed
+        wikiGridEmpty.classList.toggle('hidden',q.length===0);
         wikiGridEmpty.textContent='Type at least 2 characters in the search bar to begin.';
         return;
       }
@@ -522,7 +761,7 @@
       const params=new URLSearchParams(window.location.search);
       const title=params.get('title');
       if(title)loadArticle(title);
-      else showState('empty');
+      else{showState('empty');syncBrowse();}
     });
 
     /* ── Init: read ?title= from URL ── */
@@ -533,6 +772,7 @@
       loadArticle(pageTitle);
     }else{
       showState('empty');
+      syncBrowse();
     }
   </script>
 </body>
