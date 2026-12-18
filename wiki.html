@@ -452,7 +452,7 @@
     function loadArticle(title){
       showState('loading');
       document.title=title.replace(/_/g,' ')+' \u2014 Wiki \u2014 Birthright.net';
-      heroTitle.innerHTML='<span class="word-gold">'+title.replace(/_/g,' ')+'</span>';
+      {const s=document.createElement('span');s.className='word-gold';s.textContent=title.replace(/_/g,' ');heroTitle.replaceChildren(s);}  // textContent: title comes from ?title= (XSS fix 2026-12-17)
       editLink.href='/wiki/index.php?title='+encodeURIComponent(title)+'&action=edit';
 
       const filePromise=isFileTitle(title)?fetchFileInfo(title):Promise.resolve(null);
@@ -727,7 +727,7 @@
       // Typing always switches to the search/grid view
       if(!inEmptyView()){
         showState('empty');
-        heroTitle.innerHTML='<span class="word-gold">Wiki</span>';
+        {const s=document.createElement('span');s.className='word-gold';s.textContent='Wiki';heroTitle.replaceChildren(s);}
         document.title='Wiki — Birthright.net';
       }
       syncBrowse();
